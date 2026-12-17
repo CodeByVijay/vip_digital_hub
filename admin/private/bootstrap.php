@@ -72,7 +72,7 @@ function adminRequireUser(): array
     }
 
     try {
-        $query = adminDb()->prepare('SELECT id, username, password_hash, session_version FROM admin_users WHERE id = ?');
+        $query = adminDb()->prepare('SELECT id, username, email, password_hash, session_version FROM admin_users WHERE id = ?');
         $query->execute([$_SESSION['admin_id']]);
         $admin = $query->fetch();
     } catch (Throwable $exception) {

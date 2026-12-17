@@ -38,6 +38,7 @@ $menuSections = [
             'Contact & Social Links' => 'settings.php?group=contact',
             'Country Dial Codes' => 'country-codes.php',
             'Email / SMTP' => 'email-settings.php',
+            'My Profile' => 'profile.php',
             'Change Password' => 'change-password.php',
         ]],
     ],
@@ -137,6 +138,7 @@ $menuSections = [
                         </summary>
                         <div class="profile-menu">
                             <p><?= adminEscape($admin['username']) ?></p>
+                            <a href="profile.php"><i data-lucide="user" aria-hidden="true"></i>My Profile</a>
                             <a href="change-password.php"><i data-lucide="key-round" aria-hidden="true"></i>Change Password</a>
                             <form method="post" action="logout.php">
                                 <input type="hidden" name="csrf" value="<?= adminEscape($_SESSION['csrf']) ?>">

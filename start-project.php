@@ -35,14 +35,16 @@ include __DIR__ . '/includes/header.php';
             <!-- Step 1 -->
             <div data-wizard-step="1" class="space-y-5">
               <h2 class="font-display text-2xl font-bold"><?= siteCopy($copy, 'heading_2', 'Which services do you need?') ?></h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer"><input type="checkbox" name="services[]" value="text_2"<?= in_array('text_2', $form['values']['services'] ?? [], true) ? ' checked' : '' ?> class="accent-brand-orange"><span><?= siteCopy($copy, 'text_2', 'Performance Marketing / Ads') ?></span></label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer"><input type="checkbox" name="services[]" value="text_3"<?= in_array('text_3', $form['values']['services'] ?? [], true) ? ' checked' : '' ?> class="accent-brand-orange"><span><?= siteCopy($copy, 'text_3', 'Social Media Marketing') ?></span></label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer"><input type="checkbox" name="services[]" value="text_4"<?= in_array('text_4', $form['values']['services'] ?? [], true) ? ' checked' : '' ?> class="accent-brand-orange"><span><?= siteCopy($copy, 'text_4', 'Search Engine Optimization') ?></span></label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer"><input type="checkbox" name="services[]" value="text_5"<?= in_array('text_5', $form['values']['services'] ?? [], true) ? ' checked' : '' ?> class="accent-brand-orange"><span><?= siteCopy($copy, 'text_5', 'Website Design & Dev') ?></span></label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer"><input type="checkbox" name="services[]" value="text_6"<?= in_array('text_6', $form['values']['services'] ?? [], true) ? ' checked' : '' ?> class="accent-brand-orange"><span><?= siteCopy($copy, 'text_6', 'E-commerce Development') ?></span></label>
-                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer"><input type="checkbox" name="services[]" value="text_7"<?= in_array('text_7', $form['values']['services'] ?? [], true) ? ' checked' : '' ?> class="accent-brand-orange"><span><?= siteCopy($copy, 'text_7', 'Android App / Branding') ?></span></label>
-              </div>
+              <?php if ($form['options']['services']): ?>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                  <?php foreach ($form['options']['services'] as $serviceId => $serviceTitle): ?>
+                    <?php $serviceValue = (string) $serviceId; ?>
+                    <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer"><input type="checkbox" name="services[]" value="<?= siteEscape($serviceValue) ?>"<?= in_array($serviceValue, $form['values']['services'] ?? [], true) ? ' checked' : '' ?> class="accent-brand-orange flex-shrink-0"><span><?= siteEscape($serviceTitle) ?></span></label>
+                  <?php endforeach; ?>
+                </div>
+              <?php else: ?>
+                <p class="text-sm text-gray-500">No services are currently available. Continue to the next step to share your project requirements.</p>
+              <?php endif; ?>
               <?= vipFormError($form, 'services') ?>
               <div class="flex justify-end pt-3"><button type="button" data-wizard-next class="btn-primary"><?= siteCopy($copy, 'button_2', 'Next Step') ?></button></div>
             </div>

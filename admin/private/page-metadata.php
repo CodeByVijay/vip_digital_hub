@@ -457,7 +457,6 @@ return [
             'label_6' => ['Service Field Label', '', 'Form Labels & Options'],
             'label_7' => ['Requirements Field Label', '', 'Form Labels & Options'],
             'text_4' => ['Submit Button Label', 'Text on the audit request submit button.', 'Form Labels & Options'],
-            'options_service' => ['Service Dropdown Options', 'One option per line in "value | label" format.', 'Form Labels & Options'],
         ],
     ],
     'home-section-19' => [
@@ -604,7 +603,6 @@ return [
             'label_6' => ['Service Field Label', '', 'Consultation Form'],
             'label_7' => ['Goals Field Label', '', 'Consultation Form'],
             'button_2' => ['Submit Button Label', 'Text on the Request Consultation button.', 'Consultation Form'],
-            'options_service' => ['Service Dropdown Options', 'One option per line in "value | label" format.', 'Consultation Form'],
         ],
     ],
     'static-start-project' => [
@@ -620,12 +618,6 @@ return [
             'heading_1' => ['Hero Headline', 'Main H1 headline for the Start a Project page.', 'Hero & Intro'],
             'copy_2' => ['Hero Summary', 'Short overview of the 4-step brief process.', 'Hero & Intro'],
             'heading_2' => ['Step 1 Heading', '', 'Step 1: Services'],
-            'text_2' => ['Service Option 1', '', 'Step 1: Services'],
-            'text_3' => ['Service Option 2', '', 'Step 1: Services'],
-            'text_4' => ['Service Option 3', '', 'Step 1: Services'],
-            'text_5' => ['Service Option 4', '', 'Step 1: Services'],
-            'text_6' => ['Service Option 5', '', 'Step 1: Services'],
-            'text_7' => ['Service Option 6', '', 'Step 1: Services'],
             'button_2' => ['Step 1 Next Button', '', 'Step 1: Services'],
             'heading_3' => ['Step 2 Heading', '', 'Step 2: Industry & Market'],
             'label_1' => ['Industry Field Label', '', 'Step 2: Industry & Market'],

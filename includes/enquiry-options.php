@@ -1,26 +1,34 @@
 <?php
 
+function vipActiveServices(): array
+{
+    $services = [];
+    foreach (siteRecords('service') as $service) {
+        $id = trim((string) ($service['id'] ?? ''));
+        $title = trim(str_replace(["\r", "\n"], ' ', (string) ($service['title'] ?? '')));
+        if ($id !== '' && $title !== '') {
+            $services[$id] = $title;
+        }
+    }
+    return $services;
+}
+
 function vipEnquiryOptions(string $type, array $copy): array
 {
     $result = ['selects' => ['country_code' => siteSetting('phone_options') ?: "+91 | India | in\n+1 | USA | us\n+44 | UK | gb\n+971 | UAE | ae\n+1-CA | Canada | ca\n+61 | Australia | au\n+65 | Singapore | sg\n+49 | Germany | de"]];
 
     if ($type === 'consultation') {
-        $result['selects']['service'] = $copy['options_service'] ?? implode("\n", [
-            ' | Select a service...',
-            'Performance Marketing | Performance Marketing',
-            'Meta Ads | Meta Ads (Facebook & Instagram)',
-            'Google Ads | Google Ads',
-            'SEO | Search Engine Optimization (SEO)',
-            'Social Media Marketing | Social Media Marketing',
-            'Lead Generation | Lead Generation',
-            'Website Designing | Website Designing',
-            'Web Development | Web Development',
-            'E-commerce Development | E-commerce Development',
-            'Android App Development | Android App Development',
-            'Graphic Designing | Graphic Designing',
-            'Branding | Branding & Creative Services',
-            'Website Maintenance | Website Maintenance',
-        ]);
+        $services = vipActiveServices();
+        if ($services) {
+            $lines = [' | Select a service...'];
+            foreach ($services as $title) {
+                $safe = str_replace('|', '/', $title);
+                $lines[] = $safe . ' | ' . $safe;
+            }
+            $result['selects']['service'] = implode("\n", $lines);
+        } else {
+            $result['selects']['service'] = ' | No services currently available';
+        }
     }
     if ($type === 'project') {
         $result['selects']['industry'] = $copy['options_industry'] ?? implode("\n", [
@@ -55,14 +63,7 @@ function vipEnquiryOptions(string $type, array $copy): array
             'GBP' => $copy['options_budget_gbp'] ?? "£400 – £1,200 | £400 – £1,200\n£1,200 – £3,000 | £1,200 – £3,000\n£3,000 – £6,500 | £3,000 – £6,500\n£6,500+ | £6,500+",
             'AED' => $copy['options_budget_aed'] ?? "AED 2,000 – 5,000 | AED 2,000 – 5,000\nAED 5,000 – 12,000 | AED 5,000 – 12,000\nAED 12,000 – 30,000 | AED 12,000 – 30,000\nAED 30,000+ | AED 30,000+",
         ];
-        $result['services'] = [
-            'text_2' => $copy['text_2'] ?? 'Performance Marketing / Ads',
-            'text_3' => $copy['text_3'] ?? 'Social Media Marketing',
-            'text_4' => $copy['text_4'] ?? 'Search Engine Optimization',
-            'text_5' => $copy['text_5'] ?? 'Website Design & Dev',
-            'text_6' => $copy['text_6'] ?? 'E-commerce Development',
-            'text_7' => $copy['text_7'] ?? 'Android App / Branding',
-        ];
+        $result['services'] = vipActiveServices();
     }
     return $result;
 }

@@ -148,7 +148,8 @@ function vipEnquiryForm(string $source, array $copy): array
     if ($type === 'project') {
         $choices['budget_range'] = $options['budgets'][$values['currency']] ?? $options['budgets']['INR'];
         $services = $_POST['services'] ?? [];
-        $selected = is_array($services) ? array_values(array_intersect(array_keys($options['services']), array_filter($services, 'is_string'))) : [];
+        $allowedServices = array_map('strval', array_keys($options['services']));
+        $selected = is_array($services) ? array_values(array_intersect($allowedServices, array_filter($services, 'is_string'))) : [];
         if (!is_array($services) || count($services) !== count($selected)) {
             $errors['services'] = 'Select services from the available options.';
         }

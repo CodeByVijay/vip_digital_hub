@@ -9,7 +9,7 @@ $basePath = isset($basePath) ? $basePath : '';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-gray-800">
         <div class="lg:col-span-4 space-y-5">
           <a href="<?php echo $basePath; ?>index.php" class="inline-flex items-center gap-3">
-            <img src="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg" alt="VIP Digital Hub" width="44" height="44" class="w-11 h-11 rounded-full object-cover bg-white border-2 border-brand-orange">
+            <img src="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>" alt="VIP Digital Hub" width="44" height="44" class="w-11 h-11 rounded-full object-cover bg-white border-2 border-brand-orange">
             <span class="font-display font-bold text-2xl tracking-tight">VipDigital<span class="text-brand-gradient">Hub</span></span>
           </a>
           <p class="text-sm text-gray-300 leading-relaxed max-w-sm">

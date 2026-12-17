@@ -99,7 +99,7 @@ include __DIR__ . '/includes/header.php';
                   <span class="font-mono text-xs text-brand-orange hidden sm:inline">VIP Studio</span>
                 </div>
                 <div class="relative overflow-hidden">
-                  <img id="hero-stage-img" src="assets/images/studio-showcase.webp" alt="VIP Digital Hub Creative Branding, Social Media, and Web Development Showcase" width="1280" height="720" class="w-full h-56 sm:h-64 object-cover transition-opacity duration-300">
+                  <img id="hero-stage-img" src="<?php echo assetUrl('assets/images/studio-showcase.webp', $basePath); ?>" alt="VIP Digital Hub Creative Branding, Social Media, and Web Development Showcase" width="1280" height="720" class="w-full h-56 sm:h-64 object-cover transition-opacity duration-300">
                   <div class="hero-sheen-bar" aria-hidden="true"></div>
                   <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                   <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-3">
@@ -113,7 +113,7 @@ include __DIR__ . '/includes/header.php';
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 items-stretch">
                 <!-- Social Media & Meta Ads Creative Card -->
                 <div class="hero-creative-card hero-float-slow rounded-2xl bg-brand-charcoal border border-gray-700 p-4 shadow-xl flex items-center gap-3.5 h-full">
-                  <img src="assets/images/portfolio-ecommerce.webp" alt="Social Media and Meta Ads Creative Preview" width="1152" height="864" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-700">
+                  <img src="<?php echo assetUrl('assets/images/portfolio-ecommerce.webp', $basePath); ?>" alt="Social Media and Meta Ads Creative Preview" width="1152" height="864" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-700">
                   <div>
                     <span class="font-mono text-xs uppercase text-brand-orange">Social &amp; Meta Ads</span>
                     <p class="font-display text-sm font-bold text-white mt-0.5">Scroll-Stopping Creatives</p>
@@ -325,7 +325,7 @@ include __DIR__ . '/includes/header.php';
                 </div>
               </div>
               <div class="md:col-span-5">
-                <img src="assets/images/web-app-showcase.webp" alt="Web and Android App Engineering" width="1280" height="720" loading="lazy" class="w-full h-48 object-cover rounded-2xl border border-gray-200">
+                <img src="<?php echo assetUrl('assets/images/web-app-showcase.webp', $basePath); ?>" alt="Web and Android App Engineering" width="1280" height="720" loading="lazy" class="w-full h-48 object-cover rounded-2xl border border-gray-200">
               </div>
             </div>
 
@@ -474,11 +474,11 @@ include __DIR__ . '/includes/header.php';
               </div>
             </div>
             <div class="rounded-2xl overflow-hidden border border-gray-200 bg-brand-offwhite">
-              <img src="assets/images/portfolio-ecommerce.webp" alt="Social Media Product Creative Mockup" width="1152" height="864" loading="lazy" class="w-full h-44 object-cover">
+              <img src="<?php echo assetUrl('assets/images/portfolio-ecommerce.webp', $basePath); ?>" alt="Social Media Product Creative Mockup" width="1152" height="864" loading="lazy" class="w-full h-44 object-cover">
               <div class="p-3.5 text-xs font-display font-semibold">D2C Carousel &amp; Catalog Ads</div>
             </div>
             <div class="rounded-2xl overflow-hidden border border-gray-200 bg-brand-offwhite">
-              <img src="assets/images/portfolio-realestate.webp" alt="Brand Campaign Creative Mockup" width="1152" height="864" loading="lazy" class="w-full h-44 object-cover">
+              <img src="<?php echo assetUrl('assets/images/portfolio-realestate.webp', $basePath); ?>" alt="Brand Campaign Creative Mockup" width="1152" height="864" loading="lazy" class="w-full h-44 object-cover">
               <div class="p-3.5 text-xs font-display font-semibold">Editorial Brand Storytelling</div>
             </div>
             <div class="rounded-2xl bg-brand-gradient text-white p-5 flex flex-col justify-between min-h-[160px] sm:min-h-[220px]">
@@ -606,7 +606,7 @@ include __DIR__ . '/includes/header.php';
 
           <div class="lg:col-span-6 space-y-4" data-reveal>
             <div class="rounded-3xl overflow-hidden border border-gray-200 shadow-xl bg-brand-charcoal">
-              <img src="assets/images/web-app-showcase.webp" alt="Responsive Web and Android App Mockups" width="1280" height="720" loading="lazy" class="w-full h-auto object-cover">
+              <img src="<?php echo assetUrl('assets/images/web-app-showcase.webp', $basePath); ?>" alt="Responsive Web and Android App Mockups" width="1280" height="720" loading="lazy" class="w-full h-auto object-cover">
             </div>
             <div class="ba-slider rounded-2xl border border-gray-200 min-h-[190px] sm:h-44 bg-gray-100" aria-label="Interactive UI Transformation Comparison">
               <div class="absolute inset-0 p-6 flex flex-col justify-center bg-gray-200 text-gray-700">
@@ -1083,14 +1083,14 @@ include __DIR__ . '/includes/header.php';
                   <div class="phone-field-group">
                     <div class="phone-code-wrap">
                       <select name="country_code" aria-label="Country code" data-custom-select data-searchable="true">
-                        <option value="+91" data-flag="assets/images/flags/in.svg" data-search="india +91 in" selected>+91 India</option>
-                        <option value="+1" data-flag="assets/images/flags/us.svg" data-search="united states usa +1 us">+1 USA</option>
-                        <option value="+44" data-flag="assets/images/flags/gb.svg" data-search="united kingdom uk +44 gb">+44 UK</option>
-                        <option value="+971" data-flag="assets/images/flags/ae.svg" data-search="uae dubai united arab emirates +971 ae">+971 UAE</option>
-                        <option value="+1-CA" data-flag="assets/images/flags/ca.svg" data-search="canada +1 ca">+1 Canada</option>
-                        <option value="+61" data-flag="assets/images/flags/au.svg" data-search="australia +61 au">+61 Australia</option>
-                        <option value="+65" data-flag="assets/images/flags/sg.svg" data-search="singapore +65 sg">+65 Singapore</option>
-                        <option value="+49" data-flag="assets/images/flags/de.svg" data-search="germany +49 de">+49 Germany</option>
+                        <option value="+91" data-flag="<?php echo assetUrl('assets/images/flags/in.svg', $basePath); ?>" data-search="india +91 in" selected>+91 India</option>
+                        <option value="+1" data-flag="<?php echo assetUrl('assets/images/flags/us.svg', $basePath); ?>" data-search="united states usa +1 us">+1 USA</option>
+                        <option value="+44" data-flag="<?php echo assetUrl('assets/images/flags/gb.svg', $basePath); ?>" data-search="united kingdom uk +44 gb">+44 UK</option>
+                        <option value="+971" data-flag="<?php echo assetUrl('assets/images/flags/ae.svg', $basePath); ?>" data-search="uae dubai united arab emirates +971 ae">+971 UAE</option>
+                        <option value="+1-CA" data-flag="<?php echo assetUrl('assets/images/flags/ca.svg', $basePath); ?>" data-search="canada +1 ca">+1 Canada</option>
+                        <option value="+61" data-flag="<?php echo assetUrl('assets/images/flags/au.svg', $basePath); ?>" data-search="australia +61 au">+61 Australia</option>
+                        <option value="+65" data-flag="<?php echo assetUrl('assets/images/flags/sg.svg', $basePath); ?>" data-search="singapore +65 sg">+65 Singapore</option>
+                        <option value="+49" data-flag="<?php echo assetUrl('assets/images/flags/de.svg', $basePath); ?>" data-search="germany +49 de">+49 Germany</option>
                       </select>
                     </div>
                     <input id="audit-phone" name="phone" type="tel" required placeholder="7000153244" class="vip-input">
@@ -1151,7 +1151,7 @@ include __DIR__ . '/includes/header.php';
           <!-- Featured Publication Article -->
           <article class="lg:col-span-7 agency-card rounded-3xl overflow-hidden border border-gray-200 bg-brand-offwhite flex flex-col justify-between" data-reveal>
             <div class="portfolio-img-wrap">
-              <img src="assets/images/portfolio-realestate.webp" alt="Meta Ads Creative Strategy Guide" width="1152" height="864" loading="lazy" class="w-full h-64 sm:h-72 object-cover">
+              <img src="<?php echo assetUrl('assets/images/portfolio-realestate.webp', $basePath); ?>" alt="Meta Ads Creative Strategy Guide" width="1152" height="864" loading="lazy" class="w-full h-64 sm:h-72 object-cover">
             </div>
             <div class="p-7 sm:p-8 space-y-3">
               <span class="inline-block px-3 py-1 rounded-full bg-white border border-gray-200 font-mono text-xs uppercase text-brand-orange">Featured &middot; Performance Marketing</span>

@@ -27,7 +27,7 @@ include __DIR__ . '/includes/header.php';
           </div>
         </div>
         <div class="lg:col-span-6">
-          <img src="assets/images/web-app-showcase.webp" alt="VIP Digital Hub Engineering and Design" width="1280" height="720" class="w-full rounded-3xl border border-gray-200 shadow-xl">
+          <img src="<?php echo assetUrl('assets/images/web-app-showcase.webp', $basePath); ?>" alt="VIP Digital Hub Engineering and Design" width="1280" height="720" class="w-full rounded-3xl border border-gray-200 shadow-xl">
         </div>
       </div>
     </section>

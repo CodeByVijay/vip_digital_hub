@@ -17,19 +17,19 @@ include __DIR__ . '/../includes/header.php';
     <section data-reveal class="py-20 bg-brand-offwhite">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
         <article class="agency-card rounded-3xl overflow-hidden bg-white border border-gray-200">
-          <img src="../assets/images/portfolio-ecommerce.webp" alt="Atelier Direct Storefront" class="w-full h-64 object-cover" width="1152" height="864" loading="lazy">
+          <img src="<?php echo assetUrl('assets/images/portfolio-ecommerce.webp', $basePath); ?>" alt="Atelier Direct Storefront" class="w-full h-64 object-cover" width="1152" height="864" loading="lazy">
           <div class="p-7"><span class="font-mono text-xs text-brand-orange uppercase">Concept Showcase &middot; E-Commerce</span><h2 class="font-display text-2xl font-bold mt-2">Atelier Direct — Luxury D2C Storefront</h2><p class="text-sm text-gray-600 mt-2">Conversion-focused storefront architecture designed for mobile checkout speed.</p><a href=\"project-details.php\" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-orange mt-4">View Project Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a></div>
         </article>
         <article class="agency-card rounded-3xl overflow-hidden bg-white border border-gray-200">
-          <img src="../assets/images/portfolio-realestate.webp" alt="Solis Pavilion Portal" class="w-full h-64 object-cover" width="1152" height="864" loading="lazy">
+          <img src="<?php echo assetUrl('assets/images/portfolio-realestate.webp', $basePath); ?>" alt="Solis Pavilion Portal" class="w-full h-64 object-cover" width="1152" height="864" loading="lazy">
           <div class="p-7"><span class="font-mono text-xs text-brand-orange uppercase">Concept Showcase &middot; Real Estate</span><h2 class="font-display text-2xl font-bold mt-2">Solis Pavilion — Property Portal</h2><p class="text-sm text-gray-600 mt-2">Editorial digital flagship and buyer qualification funnel for residential projects.</p><a href=\"project-details.php\" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-orange mt-4">View Project Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a></div>
         </article>
         <article class="agency-card rounded-3xl overflow-hidden bg-white border border-gray-200">
-          <img src="../assets/images/web-app-showcase.webp" alt="Nexus Web & Android Ecosystem" class="w-full h-64 object-cover" width="1280" height="720" loading="lazy">
+          <img src="<?php echo assetUrl('assets/images/web-app-showcase.webp', $basePath); ?>" alt="Nexus Web & Android Ecosystem" class="w-full h-64 object-cover" width="1280" height="720" loading="lazy">
           <div class="p-7"><span class="font-mono text-xs text-brand-orange uppercase">Concept Showcase &middot; Web &amp; App</span><h2 class="font-display text-2xl font-bold mt-2">Nexus — Cross-Device Ecosystem</h2><p class="text-sm text-gray-600 mt-2">Unified responsive web platform and companion Android app UI.</p><a href=\"project-details.php\" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-orange mt-4">View Project Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a></div>
         </article>
         <article class="agency-card rounded-3xl overflow-hidden bg-white border border-gray-200">
-          <img src="../assets/images/studio-showcase.webp" alt="Veloce Social Creative System" class="w-full h-64 object-cover" width="1280" height="720" loading="lazy">
+          <img src="<?php echo assetUrl('assets/images/studio-showcase.webp', $basePath); ?>" alt="Veloce Social Creative System" class="w-full h-64 object-cover" width="1280" height="720" loading="lazy">
           <div class="p-7"><span class="font-mono text-xs text-brand-orange uppercase">Concept Showcase &middot; Social &amp; Ads</span><h2 class="font-display text-2xl font-bold mt-2">Veloce — Social Creative System</h2><p class="text-sm text-gray-600 mt-2">Modular Instagram and Meta ad creative grid built for rapid A/B testing.</p><a href=\"project-details.php\" class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-brand-orange mt-4">View Project Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a></div>
         </article>
       </div>

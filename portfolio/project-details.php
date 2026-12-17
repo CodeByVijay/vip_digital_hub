@@ -16,7 +16,7 @@ include __DIR__ . '/../includes/header.php';
     </section>
     <section data-reveal class="py-20 bg-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <img src="../assets/images/portfolio-ecommerce.webp" alt="Atelier Direct Storefront" class="w-full rounded-3xl border border-gray-200 shadow-xl" width="1152" height="864" loading="lazy">
+        <img src="<?php echo assetUrl('assets/images/portfolio-ecommerce.webp', $basePath); ?>" alt="Atelier Direct Storefront" class="w-full rounded-3xl border border-gray-200 shadow-xl" width="1152" height="864" loading="lazy">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div class="md:col-span-2 space-y-4">
             <h2 class="font-display text-2xl font-bold">Architecture &amp; Direction</h2>

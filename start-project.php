@@ -52,12 +52,12 @@ include __DIR__ . '/includes/header.php';
               <div>
                 <label for="wiz-country" class="block text-xs font-semibold uppercase text-gray-600 mb-1.5">Primary Target Country</label>
                 <select id="wiz-country" name="target_country" data-custom-select data-searchable="true">
-                  <option value="India" data-flag="assets/images/flags/in.svg" selected>India</option>
-                  <option value="United States (USA)" data-flag="assets/images/flags/us.svg">United States (USA)</option>
-                  <option value="United Kingdom (UK)" data-flag="assets/images/flags/gb.svg">United Kingdom (UK)</option>
-                  <option value="United Arab Emirates (UAE)" data-flag="assets/images/flags/ae.svg">United Arab Emirates (UAE)</option>
-                  <option value="Canada" data-flag="assets/images/flags/ca.svg">Canada</option>
-                  <option value="Australia" data-flag="assets/images/flags/au.svg">Australia</option>
+                  <option value="India" data-flag="<?php echo assetUrl('assets/images/flags/in.svg', $basePath); ?>" selected>India</option>
+                  <option value="United States (USA)" data-flag="<?php echo assetUrl('assets/images/flags/us.svg', $basePath); ?>">United States (USA)</option>
+                  <option value="United Kingdom (UK)" data-flag="<?php echo assetUrl('assets/images/flags/gb.svg', $basePath); ?>">United Kingdom (UK)</option>
+                  <option value="United Arab Emirates (UAE)" data-flag="<?php echo assetUrl('assets/images/flags/ae.svg', $basePath); ?>">United Arab Emirates (UAE)</option>
+                  <option value="Canada" data-flag="<?php echo assetUrl('assets/images/flags/ca.svg', $basePath); ?>">Canada</option>
+                  <option value="Australia" data-flag="<?php echo assetUrl('assets/images/flags/au.svg', $basePath); ?>">Australia</option>
                   <option value="Global / Multiple Markets">Global / Multiple Markets</option>
                 </select>
               </div>
@@ -106,12 +106,12 @@ include __DIR__ . '/includes/header.php';
                 <div class="phone-field-group">
                   <div class="phone-code-wrap">
                     <select name="country_code" aria-label="Country code" data-custom-select data-searchable="true">
-                      <option value="+91" data-flag="assets/images/flags/in.svg" data-search="india +91 in" selected>+91 India</option>
-                      <option value="+1" data-flag="assets/images/flags/us.svg" data-search="united states usa +1 us">+1 USA</option>
-                      <option value="+44" data-flag="assets/images/flags/gb.svg" data-search="united kingdom uk +44 gb">+44 UK</option>
-                      <option value="+971" data-flag="assets/images/flags/ae.svg" data-search="uae dubai +971 ae">+971 UAE</option>
-                      <option value="+1-CA" data-flag="assets/images/flags/ca.svg" data-search="canada +1 ca">+1 Canada</option>
-                      <option value="+61" data-flag="assets/images/flags/au.svg" data-search="australia +61 au">+61 Australia</option>
+                      <option value="+91" data-flag="<?php echo assetUrl('assets/images/flags/in.svg', $basePath); ?>" data-search="india +91 in" selected>+91 India</option>
+                      <option value="+1" data-flag="<?php echo assetUrl('assets/images/flags/us.svg', $basePath); ?>" data-search="united states usa +1 us">+1 USA</option>
+                      <option value="+44" data-flag="<?php echo assetUrl('assets/images/flags/gb.svg', $basePath); ?>" data-search="united kingdom uk +44 gb">+44 UK</option>
+                      <option value="+971" data-flag="<?php echo assetUrl('assets/images/flags/ae.svg', $basePath); ?>" data-search="uae dubai +971 ae">+971 UAE</option>
+                      <option value="+1-CA" data-flag="<?php echo assetUrl('assets/images/flags/ca.svg', $basePath); ?>" data-search="canada +1 ca">+1 Canada</option>
+                      <option value="+61" data-flag="<?php echo assetUrl('assets/images/flags/au.svg', $basePath); ?>" data-search="australia +61 au">+61 Australia</option>
                     </select>
                   </div>
                   <input id="wiz-phone" name="phone" type="tel" required placeholder="7000153244" class="vip-input">

@@ -30,14 +30,14 @@ include __DIR__ . '/includes/header.php';
               <div class="phone-field-group">
                 <div class="phone-code-wrap">
                   <select name="country_code" aria-label="Country code" data-custom-select data-searchable="true">
-                    <option value="+91" data-flag="assets/images/flags/in.svg" data-search="india +91 in" selected>+91 India</option>
-                    <option value="+1" data-flag="assets/images/flags/us.svg" data-search="united states usa +1 us">+1 USA</option>
-                    <option value="+44" data-flag="assets/images/flags/gb.svg" data-search="united kingdom uk +44 gb">+44 UK</option>
-                    <option value="+971" data-flag="assets/images/flags/ae.svg" data-search="uae dubai +971 ae">+971 UAE</option>
-                    <option value="+1-CA" data-flag="assets/images/flags/ca.svg" data-search="canada +1 ca">+1 Canada</option>
-                    <option value="+61" data-flag="assets/images/flags/au.svg" data-search="australia +61 au">+61 Australia</option>
-                    <option value="+65" data-flag="assets/images/flags/sg.svg" data-search="singapore +65 sg">+65 Singapore</option>
-                    <option value="+49" data-flag="assets/images/flags/de.svg" data-search="germany +49 de">+49 Germany</option>
+                    <option value="+91" data-flag="<?php echo assetUrl('assets/images/flags/in.svg', $basePath); ?>" data-search="india +91 in" selected>+91 India</option>
+                    <option value="+1" data-flag="<?php echo assetUrl('assets/images/flags/us.svg', $basePath); ?>" data-search="united states usa +1 us">+1 USA</option>
+                    <option value="+44" data-flag="<?php echo assetUrl('assets/images/flags/gb.svg', $basePath); ?>" data-search="united kingdom uk +44 gb">+44 UK</option>
+                    <option value="+971" data-flag="<?php echo assetUrl('assets/images/flags/ae.svg', $basePath); ?>" data-search="uae dubai +971 ae">+971 UAE</option>
+                    <option value="+1-CA" data-flag="<?php echo assetUrl('assets/images/flags/ca.svg', $basePath); ?>" data-search="canada +1 ca">+1 Canada</option>
+                    <option value="+61" data-flag="<?php echo assetUrl('assets/images/flags/au.svg', $basePath); ?>" data-search="australia +61 au">+61 Australia</option>
+                    <option value="+65" data-flag="<?php echo assetUrl('assets/images/flags/sg.svg', $basePath); ?>" data-search="singapore +65 sg">+65 Singapore</option>
+                    <option value="+49" data-flag="<?php echo assetUrl('assets/images/flags/de.svg', $basePath); ?>" data-search="germany +49 de">+49 Germany</option>
                   </select>
                 </div>
                 <input id="con-phone" name="phone" type="tel" required placeholder="7000153244" class="vip-input">

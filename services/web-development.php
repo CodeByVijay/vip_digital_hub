@@ -19,7 +19,7 @@ include __DIR__ . '/../includes/header.php';
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center rounded-3xl bg-brand-black text-white p-6 sm:p-8 border border-gray-800">
-          <div class="md:col-span-6"><img src="../assets/images/web-app-showcase.webp" alt="Responsive Web Development Showcase" class="w-full h-56 object-cover rounded-2xl border border-gray-800" width="1280" height="720" loading="lazy"></div>
+          <div class="md:col-span-6"><img src="<?php echo assetUrl('assets/images/web-app-showcase.webp', $basePath); ?>" alt="Responsive Web Development Showcase" class="w-full h-56 object-cover rounded-2xl border border-gray-800" width="1280" height="720" loading="lazy"></div>
           <div class="md:col-span-6 space-y-3"><span class="font-mono text-xs uppercase text-brand-orange">Clean Engineering</span><h2 class="font-display text-2xl font-bold">Built for Speed &amp; Standard Hosting</h2><p class="text-sm text-gray-300">Semantic HTML5, responsive CSS, Core PHP &amp; MySQL architecture with zero heavy bloat or external CDN bottlenecks.</p></div>
         </div>
       </div>

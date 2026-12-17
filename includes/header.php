@@ -33,9 +33,9 @@ if (!function_exists('assetUrl')) {
   <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?>">
   <meta property="og:description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
   <meta property="og:url" content="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:image" content="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg">
+  <meta property="og:image" content="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>">
 
-  <link rel="icon" type="image/jpeg" href="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg">
+  <link rel="icon" type="image/jpeg" href="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>">
 
   <!-- Local Stylesheets (Zero CDN, Automatic filemtime Cache Busting) -->
   <link rel="stylesheet" href="<?php echo assetUrl('assets/css/fonts.css', $basePath); ?>">
@@ -58,7 +58,7 @@ if (!function_exists('assetUrl')) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 lg:h-20">
         <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0" aria-label="VIP Digital Hub Home">
-          <img src="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg" alt="VIP Digital Hub Logo" width="46" height="46" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover bg-white border-2 border-brand-orange shadow-md shrink-0">
+          <img src="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>" alt="VIP Digital Hub Logo" width="46" height="46" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover bg-white border-2 border-brand-orange shadow-md shrink-0">
           <span class="font-display font-bold text-base sm:text-xl lg:text-2xl tracking-tight text-white whitespace-nowrap">
             VipDigital<span class="text-brand-gradient">Hub</span>
           </span>
@@ -135,10 +135,7 @@ if (!function_exists('assetUrl')) {
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer" class="fixed inset-0 z-50 bg-brand-black text-white hidden flex-col justify-between p-6 overflow-y-auto" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
     <div class="flex items-center justify-between">
-      <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-3">
-        <img src="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg" alt="VIP Digital Hub" width="38" height="38" class="w-9 h-9 rounded-full object-cover bg-white">
-        <span class="font-display font-bold text-lg">VipDigital<span class="text-brand-gradient">Hub</span></span>
-      </a>
+      <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-3"><img src="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>" alt="VIP Digital Hub" width="38" height="38" class="w-9 h-9 rounded-full object-cover bg-white"><span class="font-display font-bold text-lg">VipDigital<span class="text-brand-gradient">Hub</span></span></a>
       <button id="mobile-menu-close" type="button" class="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center hover:border-brand-orange" aria-label="Close navigation menu">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>

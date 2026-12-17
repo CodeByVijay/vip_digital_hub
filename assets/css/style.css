@@ -127,6 +127,39 @@ h1, h2, h3, h4, h5, h6, .font-display {
   }
 }
 
+/* Mobile Navigation Drawer Scroll Lock & Internal Menu Scrolling */
+html.mobile-drawer-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.mobile-drawer-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#mobile-drawer {
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+#mobile-drawer > div {
+  flex-shrink: 0;
+}
+
+#mobile-drawer > nav {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overflow-anchor: none;
+}
+
 /* Mega Menu */
 .mega-menu-panel {
   opacity: 0;

@@ -180,15 +180,15 @@ if (!function_exists('assetUrl')) {
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-brand-black text-white hidden flex-col justify-between p-6 overflow-y-auto" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
-    <div class="flex items-center justify-between">
+  <div id="mobile-drawer" class="fixed inset-0 z-50 bg-brand-black text-white hidden flex-col p-6 overflow-hidden" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+    <div class="flex items-center justify-between flex-shrink-0">
       <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-3"><img src="<?php echo siteEscape(siteImage(siteSetting('logo','assets/images/logos/company-logo.jpg'), $basePath)); ?>" alt="" width="38" height="38" class="w-9 h-9 rounded-full object-contain p-0.5 bg-white"><span class="font-display font-bold text-lg"><?= siteEscape(siteSetting('brand_wordmark','VipDigital')) ?><span class="text-brand-gradient"><?= siteEscape(siteSetting('brand_suffix','Hub')) ?></span></span></a>
       <button id="mobile-menu-close" type="button" class="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center hover:border-brand-orange" aria-label="Close navigation menu">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
-    <nav class="my-8 space-y-4" aria-label="Mobile Navigation">
+    <nav class="flex-1 min-h-0 overflow-y-auto my-8 space-y-4" aria-label="Mobile Navigation">
           <?php if (siteDb()): $mobileNav = true; include __DIR__ . '/header-links.php'; else: ?>
       <a href="<?php echo $basePath; ?>index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Home</a>
       <a href="<?php echo $basePath; ?>about.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">About Us</a>
@@ -222,7 +222,7 @@ if (!function_exists('assetUrl')) {
               <?php endif; ?>
         </nav>
 
-    <div class="pt-6 border-t border-gray-800 space-y-4">
+    <div class="pt-6 border-t border-gray-800 space-y-4 flex-shrink-0">
       <div class="flex flex-col sm:flex-row gap-3">
         <a href="<?php echo $basePath; ?>consultation.php" class="btn-primary w-full justify-center">Book Free Consultation</a>
         <a href="<?php echo $basePath; ?>start-project.php" class="btn-outline-light w-full justify-center">Start a Project</a>

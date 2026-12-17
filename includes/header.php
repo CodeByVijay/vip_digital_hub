@@ -47,10 +47,10 @@ function navClass($key, $activeNav) {
   <!-- Site Header & Navigation -->
   <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-3.5 group" aria-label="VIP Digital Hub Home">
-          <img src="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg" alt="VIP Digital Hub Logo" width="46" height="46" class="w-11 h-11 rounded-full object-cover bg-white border-2 border-brand-orange shadow-md">
-          <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0" aria-label="VIP Digital Hub Home">
+          <img src="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg" alt="VIP Digital Hub Logo" width="46" height="46" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover bg-white border-2 border-brand-orange shadow-md shrink-0">
+          <span class="font-display font-bold text-base sm:text-xl lg:text-2xl tracking-tight text-white whitespace-nowrap">
             VipDigital<span class="text-brand-gradient">Hub</span>
           </span>
         </a>
@@ -110,8 +110,8 @@ function navClass($key, $activeNav) {
           <a href="<?php echo $basePath; ?>contact.php" class="text-sm font-medium <?php echo navClass('contact', $activeNav); ?>">Contact Us</a>
         </nav>
 
-        <div class="flex items-center gap-3">
-          <a href="<?php echo $basePath; ?>consultation.php" class="hidden sm:inline-flex btn-primary py-3 px-6 text-sm shadow-brand-glow">
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="<?php echo $basePath; ?>consultation.php" class="header-desktop-cta hidden lg:inline-flex btn-primary py-3 px-6 text-sm shadow-brand-glow">
             <span>Let's Talk</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>

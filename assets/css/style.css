@@ -121,6 +121,12 @@ h1, h2, h3, h4, h5, h6, .font-display {
   color: #FFFFFF;
 }
 
+@media (max-width: 1023px) {
+  .header-desktop-cta {
+    display: none !important;
+  }
+}
+
 /* Mega Menu */
 .mega-menu-panel {
   opacity: 0;
@@ -204,27 +210,16 @@ h1, h2, h3, h4, h5, h6, .font-display {
   transform: translateY(-2px);
 }
 
-/* Hero Container & Responsive Clamp Typography */
+/* Hero Container & Responsive Clamp Typography (Fluid 240px -> 5120px) */
 .hero-container {
   max-width: 1380px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .hero-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
 }
 
 @media (min-width: 1024px) {
-  .hero-container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
   .hero-section-sizing {
     min-height: 78vh;
     display: flex;
@@ -233,9 +228,16 @@ h1, h2, h3, h4, h5, h6, .font-display {
 }
 
 .hero-headline {
-  font-size: clamp(2.15rem, 3.4vw, 3.6rem);
-  line-height: 1.08;
+  font-size: clamp(1.75rem, 6.8vw, 2.65rem);
+  line-height: 1.1;
   letter-spacing: -0.025em;
+}
+
+@media (min-width: 640px) {
+  .hero-headline {
+    font-size: clamp(2.15rem, 3.4vw, 3.6rem);
+    line-height: 1.08;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1029,7 +1031,7 @@ h1, h2, h3, h4, h5, h6, .font-display {
   transform: scaleX(1);
 }
 
-/* Ensure >=44px touch targets & safe 320px form controls */
+/* Ensure >=44px touch targets, safe-area floating CTAs & 240px-5120px fluid forms */
 .btn-primary,
 .btn-outline-light,
 .btn-outline-dark,
@@ -1038,9 +1040,58 @@ h1, h2, h3, h4, h5, h6, .font-display {
   min-height: 44px;
 }
 
+.floating-cta-stack {
+  bottom: max(0.875rem, env(safe-area-inset-bottom));
+  right: max(0.875rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 1024px) {
+  .floating-cta-stack {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+}
+
+/* Prevent iOS Safari input auto-zoom on mobile */
+@media (max-width: 639px) {
+  .vip-input,
+  .vip-textarea,
+  .vip-select-trigger,
+  .vip-select-search {
+    font-size: 16px;
+  }
+}
+
+/* Fluid Phone + Country Code Group */
+.phone-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.phone-code-wrap {
+  width: 100%;
+}
+
+@media (min-width: 420px) {
+  .phone-field-group {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .phone-code-wrap {
+    width: 10rem;
+    flex-shrink: 0;
+  }
+}
+
+/* Keep custom dropdown menus inside viewport on 240px-430px screens */
+.vip-select-menu {
+  max-width: calc(100vw - 2rem);
+}
+
 @media (max-width: 374px) {
   .vip-select-menu {
-    min-width: 185px;
+    min-width: 180px;
   }
 }
    ========================================================================== */

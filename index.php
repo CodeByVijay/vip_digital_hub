@@ -32,7 +32,7 @@ HTML;
 include __DIR__ . '/includes/header.php';
 ?>
     <!-- Section 02: High-Impact Agency Hero (75-85vh Balanced Desktop Composition) -->
-    <section id="hero-section" data-continuous-section class="hero-ambient hero-section-sizing relative text-white pt-28 pb-12 lg:pt-28 lg:pb-14 overflow-hidden">
+    <section id="hero-section" data-continuous-section class="hero-ambient hero-section-sizing relative text-white pt-24 pb-10 lg:pt-28 lg:pb-14 overflow-hidden">
       <div class="hero-container w-full relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Left Editorial Column -->
@@ -43,9 +43,9 @@ include __DIR__ . '/includes/header.php';
             </div>
 
             <h1 class="hero-headline font-display font-bold text-white">
-              <span class="block overflow-hidden"><span class="hero-line block">Build Your Brand.</span></span>
-              <span class="block overflow-hidden"><span class="hero-line block">Grow Your Business.</span></span>
-              <span class="block overflow-hidden"><span class="hero-line block text-brand-gradient">Go Beyond Borders.</span></span>
+              <span class="block"><span class="hero-line block">Build Your Brand.</span></span>
+              <span class="block"><span class="hero-line block">Grow Your Business.</span></span>
+              <span class="block"><span class="hero-line block text-brand-gradient">Go Beyond Borders.</span></span>
             </h1>
 
             <p class="hero-desc text-base sm:text-lg text-gray-300 max-w-xl leading-relaxed">
@@ -266,7 +266,7 @@ include __DIR__ . '/includes/header.php';
           </div>
 
           <!-- Right: Stable-Height Interactive Category Stage -->
-          <div class="lg:col-span-8 bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm min-h-[340px]">
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-gray-200 p-5 sm:p-8 shadow-sm min-h-0 lg:min-h-[340px]">
             <!-- Panel 1: Digital Marketing -->
             <div data-svc-panel="marketing" class="svc-panel grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div class="md:col-span-7 space-y-4">
@@ -462,8 +462,8 @@ include __DIR__ . '/includes/header.php';
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <!-- Left: Creative Social Post Mockup Composition -->
-          <div class="lg:col-span-6 grid grid-cols-2 gap-4" data-reveal>
-            <div class="rounded-2xl bg-brand-black text-white p-5 flex flex-col justify-between min-h-[220px] border border-gray-800">
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4" data-reveal>
+            <div class="rounded-2xl bg-brand-black text-white p-5 flex flex-col justify-between min-h-[160px] sm:min-h-[220px] border border-gray-800">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-xs text-brand-orange">REELS / 9:16</span>
                 <i data-lucide="instagram" class="w-4 h-4 text-gray-400"></i>
@@ -481,7 +481,7 @@ include __DIR__ . '/includes/header.php';
               <img src="assets/images/portfolio-realestate.webp" alt="Brand Campaign Creative Mockup" width="1152" height="864" loading="lazy" class="w-full h-44 object-cover">
               <div class="p-3.5 text-xs font-display font-semibold">Editorial Brand Storytelling</div>
             </div>
-            <div class="rounded-2xl bg-brand-gradient text-white p-5 flex flex-col justify-between min-h-[220px]">
+            <div class="rounded-2xl bg-brand-gradient text-white p-5 flex flex-col justify-between min-h-[160px] sm:min-h-[220px]">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-xs uppercase">BRAND SYSTEM</span>
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -544,9 +544,9 @@ include __DIR__ . '/includes/header.php';
           <div class="lg:col-span-6" data-reveal>
             <div id="seo-demo" data-continuous-section class="rounded-3xl bg-brand-black text-white p-6 sm:p-8 border border-gray-800 shadow-xl space-y-5">
               <!-- Realistic Search Bar -->
-              <div class="flex items-center gap-3 px-4 py-3 rounded-full bg-brand-charcoal border border-gray-700 text-xs">
+              <div class="flex items-center gap-3 px-4 py-3 rounded-full bg-brand-charcoal border border-gray-700 text-xs min-w-0">
                 <i data-lucide="search" class="w-4 h-4 text-brand-orange shrink-0"></i>
-                <span id="seo-typed-query" class="font-mono text-gray-200 truncate">digital marketing agency for global growth</span>
+                <span id="seo-typed-query" class="font-mono text-gray-200 truncate min-w-0 flex-1">digital marketing agency for global growth</span>
                 <span class="w-0.5 h-4 bg-brand-orange animate-pulse shrink-0"></span>
               </div>
 
@@ -608,7 +608,7 @@ include __DIR__ . '/includes/header.php';
             <div class="rounded-3xl overflow-hidden border border-gray-200 shadow-xl bg-brand-charcoal">
               <img src="assets/images/web-app-showcase.webp" alt="Responsive Web and Android App Mockups" width="1280" height="720" loading="lazy" class="w-full h-auto object-cover">
             </div>
-            <div class="ba-slider rounded-2xl border border-gray-200 h-44 bg-gray-100" aria-label="Interactive UI Transformation Comparison">
+            <div class="ba-slider rounded-2xl border border-gray-200 min-h-[190px] sm:h-44 bg-gray-100" aria-label="Interactive UI Transformation Comparison">
               <div class="absolute inset-0 p-6 flex flex-col justify-center bg-gray-200 text-gray-700">
                 <span class="font-mono text-xs uppercase text-gray-500">Before: Generic Cluttered Layout</span>
                 <p class="font-display font-bold text-lg mt-1">Slow, Template-Bound Pages</p>
@@ -856,7 +856,7 @@ include __DIR__ . '/includes/header.php';
 
           <!-- Animated D2C Visual Customer Journey -->
           <div class="lg:col-span-7 rounded-3xl bg-brand-offwhite border border-gray-200 p-6 sm:p-8">
-            <div data-story-track class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
+            <div data-story-track class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 relative z-10">
               <div class="story-node is-active p-4 rounded-2xl bg-white border border-gray-200 space-y-2">
                 <i data-lucide="instagram" class="w-5 h-5 text-brand-orange"></i>
                 <p class="font-display font-bold text-xs sm:text-sm">Social Ad</p>
@@ -890,7 +890,7 @@ include __DIR__ . '/includes/header.php';
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-6 border-t border-gray-200" data-reveal>
           <!-- Animated Lead Generation Visual Journey -->
           <div class="lg:col-span-7 order-2 lg:order-1 rounded-3xl bg-brand-black text-white border border-gray-800 p-6 sm:p-8">
-            <div data-story-track class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div data-story-track class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               <div class="story-node is-active p-4 rounded-2xl bg-brand-charcoal border border-gray-800 space-y-2">
                 <i data-lucide="search" class="w-5 h-5 text-brand-orange"></i>
                 <p class="font-display font-bold text-xs sm:text-sm">Intent Search</p>
@@ -1080,8 +1080,8 @@ include __DIR__ . '/includes/header.php';
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="audit-phone" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Phone / WhatsApp *</label>
-                  <div class="flex gap-2 items-start">
-                    <div class="w-40 shrink-0">
+                  <div class="phone-field-group">
+                    <div class="phone-code-wrap">
                       <select name="country_code" aria-label="Country code" data-custom-select data-searchable="true">
                         <option value="+91" data-flag="assets/images/flags/in.svg" data-search="india +91 in" selected>+91 India</option>
                         <option value="+1" data-flag="assets/images/flags/us.svg" data-search="united states usa +1 us">+1 USA</option>

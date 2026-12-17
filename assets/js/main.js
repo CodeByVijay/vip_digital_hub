@@ -110,58 +110,45 @@
     });
   }
 
-  // 6. Coordinated Hero Entrance (~1.1s) & Targeted Bar Animations
+  // 6. Coordinated Hero Entrance (~0.85s, Header Always Visible) & Offscreen Pause
   if (!prefersReducedMotion && window.gsap) {
     if ($('#hero-section').length) {
       var heroTl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       heroTl
-        .from('#site-header a, #site-header nav', {
-          y: -10,
-          opacity: 0,
-          duration: 0.45,
-          stagger: 0.05,
-          clearProps: 'transform,opacity'
-        }, 0)
         .from('.hero-eyebrow', {
-          y: 14,
-          opacity: 0,
-          duration: 0.45,
-          clearProps: 'transform,opacity'
-        }, 0.08)
+          y: 10,
+          duration: 0.32,
+          clearProps: 'transform'
+        }, 0)
         .from('.hero-line', {
-          yPercent: 105,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.09,
-          clearProps: 'transform,opacity'
-        }, 0.16)
+          y: 12,
+          duration: 0.35,
+          stagger: 0.05,
+          clearProps: 'transform'
+        }, 0.04)
         .from('.hero-desc', {
-          y: 16,
-          opacity: 0,
-          duration: 0.45,
-          clearProps: 'transform,opacity'
-        }, 0.36)
+          y: 10,
+          duration: 0.35,
+          clearProps: 'transform'
+        }, 0.16)
         .from('.hero-ctas', {
-          y: 14,
-          opacity: 0,
-          duration: 0.45,
-          clearProps: 'transform,opacity'
-        }, 0.48)
+          y: 10,
+          duration: 0.35,
+          clearProps: 'transform'
+        }, 0.22)
         .from('.hero-visual', {
-          y: 22,
-          scale: 0.97,
-          opacity: 0,
-          duration: 0.65,
-          clearProps: 'transform,opacity'
-        }, 0.28)
-        .from('.hero-pillar', {
           y: 14,
-          opacity: 0,
-          duration: 0.4,
-          stagger: 0.06,
-          clearProps: 'transform,opacity'
-        }, 0.58);
+          scale: 0.985,
+          duration: 0.45,
+          clearProps: 'transform'
+        }, 0.12)
+        .from('.hero-pillar', {
+          y: 8,
+          duration: 0.3,
+          stagger: 0.04,
+          clearProps: 'transform'
+        }, 0.28);
     }
 
     // Pause continuous hero animations when off-screen or tab is hidden

@@ -4,7 +4,7 @@ $basePath = isset($basePath) ? $basePath : '';
   </main>
 
   <!-- Premium Footer -->
-  <footer class="bg-brand-black text-white pt-20 pb-10 border-t border-gray-800">
+  <footer class="bg-brand-black text-white pt-16 lg:pt-20 pb-24 lg:pb-10 border-t border-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-gray-800">
         <div class="lg:col-span-4 space-y-5">
@@ -84,20 +84,20 @@ $basePath = isset($basePath) ? $basePath : '';
     </div>
   </footer>
 
-  <!-- Floating Contact Options -->
-  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
-    <a href="https://wa.me/917000153244" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="cta-wa-btn flex items-center gap-2.5 bg-brand-charcoal text-white border border-gray-700 hover:border-brand-orange px-4 py-2.5 rounded-full shadow-xl">
-      <span class="relative flex h-2.5 w-2.5 shrink-0">
+  <!-- Floating Contact Options (Compact Mobile + Safe Area Insets, Desktop Unchanged) -->
+  <div class="floating-cta-stack fixed z-40 flex flex-col items-end gap-2 lg:gap-2.5">
+    <a href="https://wa.me/917000153244" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="cta-wa-btn flex items-center justify-center gap-2.5 bg-brand-charcoal text-white border border-gray-700 hover:border-brand-orange w-11 h-11 lg:w-auto lg:h-auto lg:px-4 lg:py-2.5 rounded-full shadow-xl relative">
+      <span class="absolute -top-0.5 -right-0.5 lg:static flex h-2.5 w-2.5 shrink-0">
         <span class="wa-dot-ring absolute inset-0 rounded-full bg-green-400"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
       </span>
-      <span class="text-xs font-display font-semibold hidden sm:inline">WhatsApp</span>
-      <i data-lucide="message-circle" class="cta-wa-icon w-4 h-4 text-brand-orange"></i>
+      <span class="text-xs font-display font-semibold hidden lg:inline">WhatsApp</span>
+      <i data-lucide="message-circle" class="cta-wa-icon w-5 h-5 lg:w-4 lg:h-4 text-brand-orange"></i>
     </a>
-    <a href="<?php echo $basePath; ?>consultation.php" aria-label="Book Strategy Call" class="cta-consult-btn relative flex items-center gap-2 bg-brand-gradient text-white px-4 py-2.5 rounded-full shadow-brand-glow">
+    <a href="<?php echo $basePath; ?>consultation.php" aria-label="Book Strategy Call" class="cta-consult-btn relative flex items-center gap-1.5 lg:gap-2 bg-brand-gradient text-white px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-full shadow-brand-glow">
       <span class="absolute inset-0 rounded-full overflow-hidden pointer-events-none" aria-hidden="true"><span class="cta-sheen"></span></span>
       <i data-lucide="calendar" class="cta-cal-icon w-4 h-4 relative z-10"></i>
-      <span class="text-xs font-display font-semibold relative z-10">Free Consultation</span>
+      <span class="text-xs font-display font-semibold relative z-10"><span class="hidden sm:inline">Free </span>Consultation</span>
     </a>
   </div>
 

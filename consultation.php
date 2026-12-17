@@ -27,8 +27,8 @@ include __DIR__ . '/includes/header.php';
             <div><label for="con-email" class="block text-xs font-semibold uppercase text-gray-600 mb-1.5">Email *</label><input id="con-email" name="email" type="email" required placeholder="you@company.com" class="vip-input"><p data-error-msg class="hidden text-xs text-red-600 mt-1"></p></div>
             <div>
               <label for="con-phone" class="block text-xs font-semibold uppercase text-gray-600 mb-1.5">Phone / WhatsApp *</label>
-              <div class="flex gap-2 items-start">
-                <div class="w-40 shrink-0">
+              <div class="phone-field-group">
+                <div class="phone-code-wrap">
                   <select name="country_code" aria-label="Country code" data-custom-select data-searchable="true">
                     <option value="+91" data-flag="assets/images/flags/in.svg" data-search="india +91 in" selected>+91 India</option>
                     <option value="+1" data-flag="assets/images/flags/us.svg" data-search="united states usa +1 us">+1 USA</option>

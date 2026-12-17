@@ -26,7 +26,7 @@ $smtpFields = [
     'website_url' => ['Website address', 'url', 'Enter the full site URL, including any subdirectory. Used for links and branding in emails.'],
 ];
 if (!$ready) {
-    $siteEditorError = 'Import the Phase 2.3 database tables to configure email.';
+    $siteEditorError = 'Email settings are currently unavailable.';
 }
 if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {

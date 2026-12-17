@@ -52,7 +52,7 @@ $values = [
 ];
 if (!$db) {
     http_response_code(503);
-    $siteEditorError = 'Import config/database.sql to enable website management.';
+    $siteEditorError = 'Website management is currently unavailable.';
 } else {
     try {
         try {
@@ -107,7 +107,7 @@ if (!$db) {
                 throw new InvalidArgumentException('Enter a label, valid internal or HTTP(S) link, and placement.');
             }
             if ($mode === 'both' && !$footerReady) {
-                throw new InvalidArgumentException('Import the Navigation Links update in config/database.sql to use both locations.');
+                throw new InvalidArgumentException('Using both locations is not supported in the current setup.');
             }
             $hasHeader = $mode === 'header' || $mode === 'both';
             $hasFooter = $mode === 'footer' || $mode === 'both';

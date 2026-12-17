@@ -41,7 +41,7 @@ if ($isEditing) {
 
 if (!$db) {
     http_response_code(503);
-    $siteEditorError = 'Import config/database.sql to enable website management.';
+    $siteEditorError = 'Website management is currently unavailable.';
 } elseif ($isEditing && $_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         siteEditorCsrf();

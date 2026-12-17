@@ -56,7 +56,7 @@ $values = [
 ];
 if (!$db) {
     http_response_code(503);
-    $siteEditorError = 'Import config/database.sql to enable website management.';
+    $siteEditorError = 'Website management is currently unavailable.';
 } else {
     try {
         if ($relatedKind !== '') {

@@ -10,7 +10,7 @@ $media = siteMedia();
 $id = filter_input(INPUT_GET, 'edit', FILTER_VALIDATE_INT) ?: 0;
 if (!$db) {
     http_response_code(503);
-    $siteEditorError = 'Import config/database.sql to enable website management.';
+    $siteEditorError = 'Website management is currently unavailable.';
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $newFile = null;
     try {

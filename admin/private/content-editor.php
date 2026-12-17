@@ -143,7 +143,7 @@ try {
     error_log('VIP website content database error: ' . $exception->getCode());
     http_response_code(503);
     $available = false;
-    $error = 'Content is unavailable. Check that config/database.sql has been imported.';
+    $error = 'Content is currently unavailable. Please contact your site administrator.';
 }
 
 $moduleDescriptions = [

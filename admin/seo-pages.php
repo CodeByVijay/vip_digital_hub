@@ -66,7 +66,7 @@ if ($page) {
             $siteEditorError = $error->getMessage();
         } catch (Throwable $error) {
             if ($db->inTransaction()) { $db->rollBack(); }
-            $siteEditorError = 'Could not save page SEO. Check that the Phase 2.4 SQL has been imported.';
+            $siteEditorError = 'Could not save page SEO settings. Please try again.';
         }
     }
 

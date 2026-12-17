@@ -21,7 +21,7 @@ foreach (['type', 'status'] as $field) {
         $params[] = $filters[$field];
     }
 }
-$error = $ready ? '' : 'Import the Phase 2.3 database tables to enable enquiries.';
+$error = $ready ? '' : 'Enquiry management is currently unavailable.';
 foreach (['from' => '>=', 'to' => '<='] as $field => $operator) {
     $date = $filters[$field];
     if ($date === '') {

@@ -118,7 +118,7 @@ require __DIR__ . '/private/layout-header.php';
         <div class="panel-heading">
             <div>
                 <h2>Enquiry Trends</h2>
-                <p class="form-hint"><?= $enquiriesReady ? (int)$trendTotal . ' enquiries in the last ' . $range . ' days' : 'Enquiry tables not yet initialized' ?></p>
+                <p class="form-hint"><?= $enquiriesReady ? (int)$trendTotal . ' enquiries in the last ' . $range . ' days' : 'Enquiry tracking is not yet available' ?></p>
             </div>
             <div class="range-pills" role="group" aria-label="Select date range">
                 <?php foreach ([7 => '7d', 30 => '30d', 90 => '90d'] as $rDays => $rLabel): ?>

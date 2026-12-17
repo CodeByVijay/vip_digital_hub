@@ -97,7 +97,7 @@ $formEntry = ['iso' => '', 'name' => '', 'dial' => '', 'order' => (count($entrie
 
 if (!$db) {
     http_response_code(503);
-    $siteEditorError = 'Import config/database.sql to enable website management.';
+    $siteEditorError = 'Website management is currently unavailable.';
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         siteEditorCsrf();

@@ -1,0 +1,21 @@
+.vip-consent {
+  position: fixed;
+  z-index: 70;
+  inset: auto auto max(1rem, env(safe-area-inset-bottom)) 1rem;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1.15rem;
+  background: #fff;
+  color: #171717;
+  border: 1px solid #ddd;
+  border-radius: 1rem;
+  box-shadow: 0 12px 50px #17171733;
+}
+.vip-consent p { margin: .5rem 0 .75rem; font-size: .875rem; }
+.vip-consent fieldset { margin: .5rem 0 1rem; }
+.vip-consent label { display: block; padding: .2rem 0; font-size: .875rem; }
+.vip-consent input { accent-color: #f9760c; }
+.vip-consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vip-consent-actions button { padding: .55rem .8rem; font-size: .75rem; }
+.vip-consent [hidden], .vip-consent[hidden] { display: none; }

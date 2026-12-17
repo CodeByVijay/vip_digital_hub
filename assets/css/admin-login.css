@@ -1,0 +1,174 @@
+/* ==========================================================================
+   VIP Digital Hub - Admin Login Styles (Isolated from Public Website)
+   ========================================================================== */
+:root {
+  --brand-orange: #F9760C;
+  --brand-red: #E4110C;
+  --brand-black: #080808;
+  --brand-charcoal: #111111;
+  --brand-offwhite: #F7F6F3;
+  --brand-white: #FFFFFF;
+  --brand-gradient: linear-gradient(135deg, #F9760C 0%, #E4110C 100%);
+}
+
+html, body {
+  min-height: 100%;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--brand-offwhite);
+  color: var(--brand-black);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.text-brand-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dark Branded Panel */
+.admin-brand-panel {
+  background-color: var(--brand-black);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 85% 20%, rgba(249, 118, 12, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 55% at 15% 85%, rgba(228, 17, 12, 0.16) 0%, transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+/* Lightweight Geometric Motion */
+@keyframes orbitSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+
+.admin-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSlow 36s linear infinite;
+}
+
+.admin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseSoft 4.5s ease-in-out infinite;
+}
+
+/* Entrance */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-enter {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Form Controls */
+.admin-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #D8D6D0;
+  background-color: #FFFFFF;
+  color: var(--brand-black);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px rgba(249, 118, 12, 0.16);
+}
+
+.admin-btn-primary {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 9999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  background: var(--brand-gradient);
+  box-shadow: 0 10px 26px -8px rgba(249, 118, 12, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.admin-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px -8px rgba(228, 17, 12, 0.52);
+}
+
+.admin-btn-primary:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+@media (max-width: 639px) {
+  .admin-input {
+    font-size: 16px; /* Prevent iOS Safari zoom */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-orbit,
+  .admin-pulse,
+  .admin-enter {
+    animation: none !important;
+  }
+}
+
+#login-password {
+  padding-inline-end: 3.25rem;
+}
+
+#toggle-password {
+  width: 44px;
+  height: 44px;
+  right: 3px;
+}
+
+#toggle-password:focus-visible,
+.admin-btn-primary:focus-visible {
+  outline: 2px solid var(--brand-black);
+  outline-offset: 2px;
+}
+
+@media (max-width: 319px) {
+  main > section {
+    padding: 1rem;
+    min-width: 0;
+  }
+
+  .admin-brand-panel a {
+    gap: 0.5rem;
+  }
+
+  .admin-brand-panel a span {
+    font-size: 0.9375rem;
+  }
+}

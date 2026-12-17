@@ -1,0 +1,6 @@
+<IfModule mod_headers.c>
+  <FilesMatch "\.php$">
+    Header onsuccess unset Cache-Control
+    Header always set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>

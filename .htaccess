@@ -1,9 +1,37 @@
-# VIP Digital Hub - Simplified Browser Cache Revalidation (Apache / cPanel Safe)
-# Preserves ETag / Last-Modified revalidation while ensuring updated files
-# are delivered immediately without manual cache clearing (Ctrl + F5).
+# Project-level rules for Apache 2.4 / cPanel. Keep application response headers intact.
+Options -Indexes
+
+<FilesMatch "(?i)\.(?:sql|log|ini|env|bak|old|swp|dist)$">
+  Require all denied
+</FilesMatch>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(php|html|css|js|webp|jpg|jpeg|png|svg|woff2)$">
+  <FilesMatch "\.(?:css|js|webp|jpe?g|png|gif|svg|woff2)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_filter.c>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml
+  </IfModule>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Protect source, deployment data and dotfiles. Leave ACME challenges available.
+  RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,END,NC]
+  RewriteRule "^(?:config|includes|admin/private)(?:/|$)" - [F,END,NC]
+
+  RewriteCond %{REQUEST_URI} ^(.*/)robots\.txt$
+  RewriteRule ^robots\.txt$ %1seo-feed.php?format=robots [END]
+  RewriteCond %{REQUEST_URI} ^(.*/)sitemap\.xml$
+  RewriteRule ^sitemap\.xml$ %1seo-feed.php?format=sitemap [END]
+
+  # Let Apache handle existing assets and directories. PHP returns 404 for unknown pages.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)$ - [E=VIP_MISSING_ROUTE:$1]
+  RewriteCond %{ENV:VIP_MISSING_ROUTE} !^$
+  RewriteRule ^ 404.php [END]
 </IfModule>

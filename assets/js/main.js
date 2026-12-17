@@ -666,6 +666,12 @@
       });
     }
 
+    $wizard.on('vip-show-step', function (event, step) {
+      showStep(step);
+    });
+    var $invalidStep = $wizard.find('[data-error-for]:not(.hidden)').first().closest('[data-wizard-step]');
+    if ($invalidStep.length) showStep(Number($invalidStep.attr('data-wizard-step')));
+
     $wizard.find('[data-wizard-next]').on('click', function () {
       if (currentStep < totalSteps) showStep(currentStep + 1);
     });
@@ -674,25 +680,39 @@
       if (currentStep > 1) showStep(currentStep - 1);
     });
 
+    var initialBudget = $('#wizard-budget').attr('data-initial-budget');
     $('#wizard-currency').on('change', function () {
       var cur = $(this).val();
-      var ranges = {
-        INR: ['₹25,000 – ₹50,000', '₹50,000 – ₹1,50,000', '₹1,50,000 – ₹5,00,000', '₹5,00,000+'],
-        USD: ['$500 – $1,500', '$1,500 – $3,500', '$3,500 – $8,000', '$8,000+'],
-        GBP: ['£400 – £1,200', '£1,200 – £3,000', '£3,000 – £6,500', '£6,500+'],
-        AED: ['AED 2,000 – 5,000', 'AED 5,000 – 12,000', 'AED 12,000 – 30,000', 'AED 30,000+']
-      };
-      var opts = ranges[cur] || ranges.INR;
+      var $template = $('template[data-budget-currency]').filter(function () {
+        return this.dataset.budgetCurrency === cur;
+      }).first();
+      if (!$template.length) $template = $('template[data-budget-currency="INR"]').first();
       var $budgetSelect = $('#wizard-budget');
-      $budgetSelect.empty();
-      opts.forEach(function (opt) {
-        $budgetSelect.append('<option value="' + opt + '">' + opt + '</option>');
-      });
+      if ($template.length) {
+        $budgetSelect.empty().append($($template[0].content).children().clone());
+        if (initialBudget && $budgetSelect.find('option').toArray().some(function (option) {
+          return option.value === initialBudget;
+        })) $budgetSelect.val(initialBudget);
+        initialBudget = '';
+      }
       if (typeof window.refreshCustomSelect === 'function') {
         window.refreshCustomSelect($budgetSelect);
       }
-    });
+    }).trigger('change');
   }
+
+  $('.mega-menu-trigger').each(function () {
+    var $menu = $(this);
+    var $trigger = $menu.children('button');
+    $menu.on('mouseenter focusin', function () {
+      $trigger.attr('aria-expanded', 'true');
+    }).on('mouseleave focusout', function (event) {
+      var menu = this;
+      if (event.relatedTarget && menu.contains(event.relatedTarget)) return;
+      if (event.type === 'mouseleave' && menu.contains(document.activeElement)) return;
+      $trigger.attr('aria-expanded', 'false');
+    });
+  });
 
   // 13. Premium Accessible Custom Dropdowns & Country Code Selector
   function buildCustomSelect($native) {
@@ -728,13 +748,19 @@
 
     function syncTrigger() {
       var $selected = $native.find('option:selected');
-      var text = $selected.length ? $selected.text() : placeholder;
+      var isPhoneSelect = $native.is('[data-phone-select]');
+      var text = $selected.length
+        ? (isPhoneSelect ? ($selected.attr('data-dial') || $selected.text()) : $selected.text())
+        : placeholder;
       var flag = $selected.attr('data-flag') || '';
+      var iso = $selected.attr('data-iso') || '';
       var isPlaceholder = !$selected.val() && placeholder;
       var $valSpan = $trigger.find('.vip-select-value');
       $valSpan.empty();
       if (flag) {
         $valSpan.append('<img src="' + flag + '" alt="" class="vip-select-flag">');
+      } else if (isPhoneSelect && iso) {
+        $valSpan.append($('<span class="vip-select-iso"></span>').text(iso));
       }
       var $txt = $('<span></span>').text(text);
       if (isPlaceholder) $txt.addClass('text-gray-400');
@@ -761,10 +787,13 @@
         if (val === currentVal) {
           $item.addClass('is-selected').attr('aria-selected', 'true');
         }
+        var iso = $opt.attr('data-iso') || '';
         if (flag) {
           $item.append('<img src="' + flag + '" alt="" class="vip-select-flag">');
+        } else if ($native.is('[data-phone-select]') && iso) {
+          $item.append($('<span class="vip-select-iso"></span>').text(iso));
         }
-        $item.append($('<span></span>').text(text));
+        $item.append($('<span class="truncate"></span>').text(text));
 
         $item.on('click', function (e) {
           e.stopPropagation();
@@ -914,51 +943,65 @@
     }
   }
 
-  // 13. Accessible Client-Side Form Validation (Phase 1 Frontend Preview)
-  $('form[data-validate-form]').on('submit', function (e) {
-    e.preventDefault();
+  $('form[data-validate-form] [data-error-for]').each(function () {
+    var $error = $(this);
+    var $field = $error.closest('form').find('[name="' + $error.attr('data-error-for') + '"]');
+    $field.add($field.siblings('.vip-select').find('.vip-select-trigger'))
+      .attr('aria-describedby', this.id).attr('aria-invalid', String(!$error.hasClass('hidden')));
+  });
+
+  $('form[data-validate-form]').on('submit', function (event) {
     var $form = $(this);
-    var valid = true;
+    var $button = $form.find('button[type="submit"]');
+    if ($button.prop('disabled')) {
+      event.preventDefault();
+      return;
+    }
 
-    $form.find('[data-error-msg]').addClass('hidden').text('');
-    $form.find('input, textarea, select').each(function () {
+    var firstInvalid = null;
+    $form.find('[data-error-for]').addClass('hidden').text('');
+    $form.find('input:not([type="hidden"]):not([type="checkbox"]), textarea, select').each(function () {
       var $field = $(this);
-      var val = ($field.val() || '').toString().trim();
-      var type = $field.attr('type');
-      var isReq = $field.prop('required');
-      var err = '';
-
-      if (isReq && !val) {
-        err = 'This field is required.';
-      } else if (val && type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-        err = 'Please enter a valid email address.';
-      } else if (val && type === 'url' && !/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(val)) {
-        err = 'Please enter a valid URL starting with http:// or https://';
-      } else if (val && type === 'tel' && val.replace(/\D/g, '').length < 7) {
-        err = 'Please enter a valid phone number (at least 7 digits).';
+      var value = ($field.val() || '').trim();
+      var type = this.type;
+      var error = '';
+      if (this.required && !value) {
+        error = 'This field is required.';
+      } else if (this.maxLength > 0 && Array.from(value).length > this.maxLength) {
+        error = 'Use up to ' + this.maxLength + ' characters.';
+      } else if (value && type === 'email' && (this.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
+        error = 'Enter a valid email address.';
+      } else if (value && type === 'url' && (this.validity.typeMismatch || !/^https?:\/\//i.test(value))) {
+        error = 'Enter a valid website URL starting with https:// or http://.';
+      } else if (value && type === 'tel') {
+        var digits = value.replace(/\D/g, '');
+        var dial = ($form.find('[name="country_code"]').val() || '').split('-')[0].replace(/\D/g, '');
+        if (dial === '91' && value[0] !== '+' && /^0[0-9]{10}$/.test(digits)) digits = digits.slice(1);
+        var complete = value[0] === '+' ? digits : dial + digits;
+        var countryLengthInvalid = (complete.indexOf('91') === 0 && complete.length !== 12)
+          || (complete[0] === '1' && complete.length !== 11);
+        if (!/^\+?[0-9(). -]+$/.test(value) || digits.length < 7 || countryLengthInvalid || !/^[1-9][0-9]{6,14}$/.test(complete)) {
+          error = 'Enter a valid phone number for your country, or enter the full number starting with +.';
+        }
       }
-
-      if (err) {
-        valid = false;
-        $field.addClass('border-red-500');
-        $field.siblings('.vip-select').find('.vip-select-trigger').addClass('border-red-500');
-        var $errEl = $field.closest('div').find('[data-error-msg]');
-        if (!$errEl.length) $errEl = $field.closest('div').parent().find('[data-error-msg]');
-        if ($errEl.length) $errEl.text(err).removeClass('hidden');
-      } else {
-        $field.removeClass('border-red-500');
-        $field.siblings('.vip-select').find('.vip-select-trigger').removeClass('border-red-500');
+      var $trigger = $field.siblings('.vip-select').find('.vip-select-trigger');
+      $field.add($trigger).toggleClass('border-red-500', Boolean(error)).attr('aria-invalid', String(Boolean(error)));
+      if (error) {
+        $form.find('[data-error-for="' + this.name + '"]').text(error).removeClass('hidden');
+        if (!firstInvalid) firstInvalid = $trigger.length ? $trigger : $field;
       }
     });
 
-    var $status = $form.find('[data-form-status]');
-    if (valid && $status.length) {
-      $status
-        .removeClass('hidden bg-red-50 text-red-700 border-red-200')
-        .addClass('bg-yellow-50 text-gray-900 border-yellow-300')
-        .html(
-          '<strong>Validation passed (Phase 1 Frontend Preview):</strong> Backend submission will be connected in Phase 2 (Core PHP &amp; MySQL). To connect immediately, reach us via <a href="https://wa.me/917000153244" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-brand-orange">WhatsApp (+91 7000153244)</a> or <a href="mailto:vipdigitalhub@gmail.com" class="underline font-semibold text-brand-orange">vipdigitalhub@gmail.com</a>.'
-        );
+    if (firstInvalid) {
+      event.preventDefault();
+      var step = firstInvalid.closest('[data-wizard-step]').attr('data-wizard-step');
+      if (step) $wizard.trigger('vip-show-step', [Number(step)]);
+      firstInvalid.trigger('focus');
+      return;
     }
+    $button.prop('disabled', true).attr('aria-busy', 'true');
+  });
+  $(window).on('pageshow', function () {
+    $('form[data-validate-form] button[type="submit"]').prop('disabled', false).removeAttr('aria-busy');
   });
 })(jQuery);

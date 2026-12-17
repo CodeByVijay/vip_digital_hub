@@ -1,4 +1,11 @@
 <?php
+require_once __DIR__ . '/../includes/site-data.php';
+if (siteDb() || isset($_GET['slug'])) {
+    $recordKind = 'service';
+    $legacySlug = 'seo';
+    require __DIR__ . '/../includes/record-detail.php';
+    return;
+}
 $basePath = '../';
 $pageTitle = 'Search Engine Optimization (SEO) — VIP Digital Hub';
 $pageDescription = 'Search Engine Optimization (SEO) services by VIP Digital Hub. Build Durable Organic Visibility Without Relying Solely on Paid Ads.';
@@ -8,7 +15,7 @@ include __DIR__ . '/../includes/header.php';
 ?>
 <section class="bg-brand-black text-white pt-32 pb-16 lg:pt-40 lg:pb-24 bg-editorial-grid">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href=\"../index.php\" class="hover:text-white">Home</a> / <a href=\"index.php\" class="hover:text-white">Services</a> / <span class="text-white">Search Engine Optimization (SEO)</span></nav>
+        <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href="../index.php" class="hover:text-white">Home</a> / <a href="index.php" class="hover:text-white">Services</a> / <span class="text-white">Search Engine Optimization (SEO)</span></nav>
         <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">Service / Search Engine Optimization (SEO)</p>
         <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight max-w-4xl">Search Engine Optimization (SEO)</h1>
         <p class="text-base sm:text-lg text-gray-300 max-w-2xl mt-5 leading-relaxed">Build Durable Organic Visibility Without Relying Solely on Paid Ads.</p>
@@ -48,7 +55,7 @@ include __DIR__ . '/../includes/header.php';
               <p class="font-mono text-xs uppercase tracking-widest text-gray-500 mb-3">Platforms &amp; Tools</p>
               <div class="flex flex-wrap gap-2"><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold">Google Search Console</span><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold">GA4</span><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold">Schema.org</span><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold">Technical Audits</span></div>
             </div>
-            <a href=\"../consultation.php\" class="btn-primary w-full justify-center">Request Search Engine Optimization (SEO) Proposal</a>
+            <a href="../consultation.php" class="btn-primary w-full justify-center">Request Search Engine Optimization (SEO) Proposal</a>
           </div>
         </div>
       </div>
@@ -72,7 +79,7 @@ include __DIR__ . '/../includes/header.php';
       <div class="max-w-3xl mx-auto px-4 space-y-6">
         <h2 class="font-display text-3xl sm:text-4xl font-bold">Ready to Get Started With Search Engine Optimization (SEO)?</h2>
         <div class="flex flex-wrap justify-center gap-4">
-          <a href=\"../start-project.php\" class="btn-primary">Start a Project</a>
+          <a href="../start-project.php" class="btn-primary">Start a Project</a>
           <a href="https://wa.me/917000153244" target="_blank" rel="noopener noreferrer" class="btn-outline-light">WhatsApp Us</a>
         </div>
       </div>

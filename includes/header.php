@@ -1,12 +1,39 @@
 <?php
-$basePath = isset($basePath) ? $basePath : '';
-$pageTitle = isset($pageTitle) ? $pageTitle : 'VIP Digital Hub — Global Digital Marketing, Creative & Technology Agency';
-$pageDescription = isset($pageDescription) ? $pageDescription : 'VIP Digital Hub is an India-based digital marketing, creative, and technology agency.';
-$canonicalUrl = isset($canonicalUrl) ? $canonicalUrl : 'https://vipdigitalhub.com/';
-$activeNav = isset($activeNav) ? $activeNav : '';
+require_once __DIR__ . '/seo.php';
+require_once __DIR__ . '/tracking.php';
+$basePath = $basePath ?? '';
+$activeNav = $activeNav ?? '';
+$seoRequest = vipSeoRequest();
+$seoGlobal = vipSeoSettings();
+$seoProduction = vipSeoIsProduction($seoGlobal, $seoRequest);
+$seoBase = $seoGlobal['base_url'] ?: $seoRequest['base'];
+$seoPage = http_response_code() === 404 ? null : vipSeoPage($seoRequest['route'], $record ?? null);
+if ($seoPage && !$seoPage['active']) {
+    require dirname(__DIR__) . '/404.php';
+    exit;
+}
+$seoMeta = $seoPage ? vipSeoMetadata($seoPage, $seoGlobal, vipSeoOverrides($seoPage['key']), $seoBase) : [
+    'title' => $pageTitle ?? 'Page Not Found', 'description' => $pageDescription ?? '',
+    'canonical' => '', 'og_title' => '', 'og_description' => '', 'og_image' => '', 'social_image' => '',
+];
+if (!$seoPage && http_response_code() !== 404 && $seoRequest['route'] !== '') {
+    // Legacy content can still render when the website database is unavailable.
+    $seoMeta['canonical'] = vipSeoJoin($seoBase, $seoRequest['route']);
+}
+$seoIndexing = $seoPage && $seoProduction && $seoGlobal['indexing'] && siteDb();
+$seoRobots = $seoIndexing ? $seoMeta['index'] . ', ' . $seoMeta['follow'] : 'noindex, nofollow';
+header('X-Robots-Tag: ' . $seoRobots);
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+$seoOgImage = vipSeoImageUrl($seoMeta['og_image'], $seoBase);
+$seoSocialImage = vipSeoImageUrl($seoMeta['social_image'], $seoBase);
+$seoTracking = $seoProduction ? vipTrackingSettings() : ['integrations' => [], 'events' => [], 'labels' => [], 'gtm_scope' => 'both'];
 
-function navClass($key, $activeNav) {
-  return $key === $activeNav ? 'text-brand-orange' : 'hover:text-brand-orange transition-colors';
+if (!function_exists('navClass')) {
+  function navClass($key, $activeNav) {
+    return $key === $activeNav ? 'text-brand-orange' : 'hover:text-brand-orange transition-colors';
+  }
 }
 
 if (!function_exists('assetUrl')) {
@@ -23,25 +50,43 @@ if (!function_exists('assetUrl')) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
-  <meta name="description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
+  <title><?= siteEscape($seoMeta['title']) ?></title>
+  <meta name="description" content="<?= siteEscape($seoMeta['description']) ?>">
+  <meta name="robots" content="<?= siteEscape($seoRobots) ?>">
+  <?php if ($seoMeta['canonical'] !== ''): ?>
+    <link rel="canonical" href="<?= siteEscape($seoMeta['canonical']) ?>">
+  <?php endif; ?>
+  <?php if ($seoPage): ?>
+    <meta property="og:type" content="<?= $seoPage['kind'] === 'post' ? 'article' : 'website' ?>">
+    <meta property="og:site_name" content="<?= siteEscape(siteSetting('company_name')) ?>">
+    <meta property="og:title" content="<?= siteEscape($seoMeta['og_title']) ?>">
+    <meta property="og:description" content="<?= siteEscape($seoMeta['og_description']) ?>">
+    <meta property="og:url" content="<?= siteEscape($seoMeta['canonical']) ?>">
+    <?php if ($seoOgImage !== ''): ?><meta property="og:image" content="<?= siteEscape($seoOgImage) ?>"><?php endif; ?>
+    <meta name="twitter:card" content="<?= $seoSocialImage !== '' ? 'summary_large_image' : 'summary' ?>">
+    <meta name="twitter:title" content="<?= siteEscape($seoMeta['og_title']) ?>">
+    <meta name="twitter:description" content="<?= siteEscape($seoMeta['og_description']) ?>">
+    <?php if ($seoSocialImage !== ''): ?><meta name="twitter:image" content="<?= siteEscape($seoSocialImage) ?>"><?php endif; ?>
+    <?php if (siteSetting('company_name') !== ''): ?>
+      <script type="application/ld+json"><?= json_encode(vipSeoSchema($seoPage, $seoMeta, $seoBase, $seoFaqs ?? []),
+        JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?></script>
+    <?php endif; ?>
+  <?php endif; ?>
+  <?php if ($seoPage && $seoPage['key'] === 'index.php'): ?>
+    <?php foreach (['google_verify' => 'google-site-verification', 'bing_verify' => 'msvalidate.01', 'meta_verify' => 'facebook-domain-verification'] as $integration => $tag): ?>
+      <?php if ($token = vipTrackingId($seoTracking, $integration)): ?>
+        <meta name="<?= $tag ?>" content="<?= siteEscape($token) ?>">
+      <?php endif; ?>
+    <?php endforeach; ?>
+  <?php endif; ?>
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:url" content="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
-  <meta property="og:image" content="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>">
-
-  <link rel="icon" type="image/jpeg" href="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>">
+  <link rel="icon" href="<?= siteEscape(siteImage(siteSetting('favicon','assets/images/logos/company-logo.jpg'),$basePath)) ?>">
 
   <!-- Local Stylesheets (Zero CDN, Automatic filemtime Cache Busting) -->
   <link rel="stylesheet" href="<?php echo assetUrl('assets/css/fonts.css', $basePath); ?>">
   <link rel="stylesheet" href="<?php echo assetUrl('assets/css/tailwind.min.css', $basePath); ?>">
   <link rel="stylesheet" href="<?php echo assetUrl('assets/css/style.css', $basePath); ?>">
-  <?php if (!empty($extraHead)) { echo $extraHead; } ?>
+  <link rel="stylesheet" href="<?= assetUrl('assets/css/cookie-consent.css', $basePath) ?>">
 </head>
 <body class="bg-white text-brand-black">
 
@@ -57,14 +102,15 @@ if (!function_exists('assetUrl')) {
   <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 lg:h-20">
-        <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0" aria-label="VIP Digital Hub Home">
-          <img src="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>" alt="VIP Digital Hub Logo" width="46" height="46" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover bg-white border-2 border-brand-orange shadow-md shrink-0">
+        <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0" aria-label="<?= siteEscape(siteSetting('company_name', 'VIP Digital Hub')) ?> Home">
+          <img src="<?php echo siteEscape(siteImage(siteSetting('logo','assets/images/logos/company-logo.jpg'), $basePath)); ?>" alt="" width="46" height="46" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-contain p-0.5 bg-white border-2 border-brand-orange shadow-md shrink-0">
           <span class="font-display font-bold text-base sm:text-xl lg:text-2xl tracking-tight text-white whitespace-nowrap">
-            VipDigital<span class="text-brand-gradient">Hub</span>
+            <?= siteEscape(siteSetting('brand_wordmark','VipDigital')) ?><span class="text-brand-gradient"><?= siteEscape(siteSetting('brand_suffix','Hub')) ?></span>
           </span>
         </a>
 
         <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <?php if (siteDb()): $mobileNav = false; include __DIR__ . '/header-links.php'; else: ?>
           <a href="<?php echo $basePath; ?>index.php" class="text-sm font-medium <?php echo navClass('home', $activeNav); ?>">Home</a>
           <a href="<?php echo $basePath; ?>about.php" class="text-sm font-medium <?php echo navClass('about', $activeNav); ?>">About Us</a>
 
@@ -117,11 +163,12 @@ if (!function_exists('assetUrl')) {
           <a href="<?php echo $basePath; ?>portfolio/index.php" class="text-sm font-medium <?php echo navClass('portfolio', $activeNav); ?>">Our Work</a>
           <a href="<?php echo $basePath; ?>blog/index.php" class="text-sm font-medium <?php echo navClass('blog', $activeNav); ?>">Insights</a>
           <a href="<?php echo $basePath; ?>contact.php" class="text-sm font-medium <?php echo navClass('contact', $activeNav); ?>">Contact Us</a>
+                  <?php endif; ?>
         </nav>
 
         <div class="flex items-center gap-3 shrink-0">
-          <a href="<?php echo $basePath; ?>consultation.php" class="header-desktop-cta hidden lg:inline-flex btn-primary py-3 px-6 text-sm shadow-brand-glow">
-            <span>Let's Talk</span>
+          <a href="<?= siteEscape(siteUrl(siteSetting('header_button_url','consultation.php'),$basePath)) ?>" class="header-desktop-cta hidden lg:inline-flex btn-primary py-3 px-6 text-sm shadow-brand-glow">
+            <span><?= siteEscape(siteSetting('header_button',"Let's Talk")) ?></span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
           <button id="mobile-menu-open" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-gray-600 hover:border-brand-orange transition-colors" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -135,13 +182,14 @@ if (!function_exists('assetUrl')) {
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer" class="fixed inset-0 z-50 bg-brand-black text-white hidden flex-col justify-between p-6 overflow-y-auto" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
     <div class="flex items-center justify-between">
-      <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-3"><img src="<?php echo assetUrl('assets/images/logos/company-logo.jpg', $basePath); ?>" alt="VIP Digital Hub" width="38" height="38" class="w-9 h-9 rounded-full object-cover bg-white"><span class="font-display font-bold text-lg">VipDigital<span class="text-brand-gradient">Hub</span></span></a>
+      <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-3"><img src="<?php echo siteEscape(siteImage(siteSetting('logo','assets/images/logos/company-logo.jpg'), $basePath)); ?>" alt="" width="38" height="38" class="w-9 h-9 rounded-full object-contain p-0.5 bg-white"><span class="font-display font-bold text-lg"><?= siteEscape(siteSetting('brand_wordmark','VipDigital')) ?><span class="text-brand-gradient"><?= siteEscape(siteSetting('brand_suffix','Hub')) ?></span></span></a>
       <button id="mobile-menu-close" type="button" class="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center hover:border-brand-orange" aria-label="Close navigation menu">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
     <nav class="my-8 space-y-4" aria-label="Mobile Navigation">
+          <?php if (siteDb()): $mobileNav = true; include __DIR__ . '/header-links.php'; else: ?>
       <a href="<?php echo $basePath; ?>index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Home</a>
       <a href="<?php echo $basePath; ?>about.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">About Us</a>
       <div>
@@ -171,7 +219,8 @@ if (!function_exists('assetUrl')) {
       <a href="<?php echo $basePath; ?>case-studies/index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Case Studies</a>
       <a href="<?php echo $basePath; ?>blog/index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Insights</a>
       <a href="<?php echo $basePath; ?>contact.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Contact Us</a>
-    </nav>
+              <?php endif; ?>
+        </nav>
 
     <div class="pt-6 border-t border-gray-800 space-y-4">
       <div class="flex flex-col sm:flex-row gap-3">
@@ -179,8 +228,8 @@ if (!function_exists('assetUrl')) {
         <a href="<?php echo $basePath; ?>start-project.php" class="btn-outline-light w-full justify-center">Start a Project</a>
       </div>
       <div class="text-xs text-gray-400 flex flex-wrap gap-4">
-        <a href="tel:+917000153244">+91 7000153244</a>
-        <a href="mailto:vipdigitalhub@gmail.com">vipdigitalhub@gmail.com</a>
+        <a href="tel:<?= siteEscape(preg_replace('/[^+0-9]/','',siteSetting('phone','+91 7000153244'))) ?>"><?= siteEscape(siteSetting('phone','+91 7000153244')) ?></a>
+        <a href="mailto:<?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?>"><?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?></a>
       </div>
     </div>
   </div>

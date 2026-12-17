@@ -19,7 +19,7 @@ include __DIR__ . '/../includes/header.php';
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center rounded-3xl bg-brand-offwhite p-6 sm:p-8 border border-gray-200">
-          <div class="md:col-span-6"><img src="../assets/images/portfolio-ecommerce.webp" alt="E-commerce Storefront Showcase" class="w-full h-56 object-cover rounded-2xl border border-gray-200"></div>
+          <div class="md:col-span-6"><img src="../assets/images/portfolio-ecommerce.webp" alt="E-commerce Storefront Showcase" class="w-full h-56 object-cover rounded-2xl border border-gray-200" width="1152" height="864" loading="lazy"></div>
           <div class="md:col-span-6 space-y-3"><span class="font-mono text-xs uppercase text-brand-orange">Conversion Storefronts</span><h2 class="font-display text-2xl font-bold">Mobile-First Checkout Flows</h2><p class="text-sm text-gray-600">Fast catalog browsing, clear variant selection, and frictionless payment integration on Shopify, WooCommerce, or custom stacks.</p></div>
         </div>
       </div>

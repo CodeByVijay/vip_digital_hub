@@ -1068,6 +1068,7 @@ include __DIR__ . '/includes/header.php';
                 <div>
                   <label for="audit-url" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Website URL</label>
                   <input id="audit-url" name="website_url" type="url" placeholder="https://yourbusiness.com" class="vip-input">
+                  <p data-error-msg class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
                 <div>
                   <label for="audit-email" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Email Address *</label>

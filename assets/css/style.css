@@ -1029,8 +1029,20 @@ h1, h2, h3, h4, h5, h6, .font-display {
   transform: scaleX(1);
 }
 
-/* ==========================================================================
-   Floating CTA Buttons (Continuous Attention Motion, Zero Layout Shift)
+/* Ensure >=44px touch targets & safe 320px form controls */
+.btn-primary,
+.btn-outline-light,
+.btn-outline-dark,
+.vip-input,
+.vip-select-trigger {
+  min-height: 44px;
+}
+
+@media (max-width: 374px) {
+  .vip-select-menu {
+    min-width: 185px;
+  }
+}
    ========================================================================== */
 @keyframes ctaConsultBreath {
   0%, 60%, 100% { transform: scale(1); }

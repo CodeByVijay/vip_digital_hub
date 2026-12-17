@@ -16,7 +16,7 @@ include __DIR__ . '/../includes/header.php';
     </section>
     <article class="py-20 bg-white">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <img src="../assets/images/studio-showcase.webp" alt="Meta Ads Creative Strategy" class="w-full rounded-3xl border border-gray-200">
+        <img src="../assets/images/studio-showcase.webp" alt="Meta Ads Creative Strategy" class="w-full rounded-3xl border border-gray-200" width="1280" height="720" loading="lazy">
         <div class="space-y-4"><h2 class="font-display text-2xl font-bold">1. The Shift From Micro-Targeting to Creative-Led Discovery</h2><p class="text-gray-700 leading-relaxed">Meta's delivery algorithms rely heavily on creative engagement signals. Instead of splitting budgets across dozens of narrow interest ad sets, high-performing accounts consolidate campaigns and let distinct creative angles find the right buyers.</p></div>
         <div class="space-y-4"><h2 class="font-display text-2xl font-bold">2. The 3-Angle Testing Matrix</h2><p class="text-gray-700 leading-relaxed">Structure at least three concepts before launch: Problem-Agitation-Solution for cold audiences, Visual Demonstration for consideration, and Objection-Handling with clear offers for retargeting.</p></div>
         <div class="space-y-4"><h2 class="font-display text-2xl font-bold">3. Aligning the Ad Promise With the Landing Page</h2><p class="text-gray-700 leading-relaxed">Ensure your landing page headline, visual tone, and primary CTA directly mirror the promise made in the ad.</p></div>

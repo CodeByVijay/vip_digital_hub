@@ -46,7 +46,7 @@ include __DIR__ . '/includes/header.php';
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div><label for="con-url" class="block text-xs font-semibold uppercase text-gray-600 mb-1.5">Website URL</label><input id="con-url" name="website_url" type="url" placeholder="https://yourbusiness.com" class="vip-input"></div>
+            <div><label for="con-url" class="block text-xs font-semibold uppercase text-gray-600 mb-1.5">Website URL</label><input id="con-url" name="website_url" type="url" placeholder="https://yourbusiness.com" class="vip-input"><p data-error-msg class="hidden text-xs text-red-600 mt-1"></p></div>
             <div>
               <label for="con-service" class="block text-xs font-semibold uppercase text-gray-600 mb-1.5">Interested Service *</label>
               <select id="con-service" name="service" required data-custom-select data-searchable="true" data-placeholder="Select a service...">

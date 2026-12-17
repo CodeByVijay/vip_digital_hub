@@ -934,16 +934,21 @@
     var valid = true;
 
     $form.find('[data-error-msg]').addClass('hidden').text('');
-    $form.find('[required]').each(function () {
+    $form.find('input, textarea, select').each(function () {
       var $field = $(this);
       var val = ($field.val() || '').toString().trim();
       var type = $field.attr('type');
+      var isReq = $field.prop('required');
       var err = '';
 
-      if (!val) {
+      if (isReq && !val) {
         err = 'This field is required.';
-      } else if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      } else if (val && type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
         err = 'Please enter a valid email address.';
+      } else if (val && type === 'url' && !/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(val)) {
+        err = 'Please enter a valid URL starting with http:// or https://';
+      } else if (val && type === 'tel' && val.replace(/\D/g, '').length < 7) {
+        err = 'Please enter a valid phone number (at least 7 digits).';
       }
 
       if (err) {
@@ -951,6 +956,7 @@
         $field.addClass('border-red-500');
         $field.siblings('.vip-select').find('.vip-select-trigger').addClass('border-red-500');
         var $errEl = $field.closest('div').find('[data-error-msg]');
+        if (!$errEl.length) $errEl = $field.closest('div').parent().find('[data-error-msg]');
         if ($errEl.length) $errEl.text(err).removeClass('hidden');
       } else {
         $field.removeClass('border-red-500');

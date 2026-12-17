@@ -25,9 +25,9 @@ include __DIR__ . '/includes/header.php';
         <div class="lg:col-span-5 space-y-6">
           <div class="p-7 rounded-3xl bg-brand-black text-white space-y-5">
             <p class="font-mono text-xs uppercase tracking-widest text-brand-orange"><?= siteCopy($copy, 'copy_3', 'Direct Channels') ?></p>
-            <a href="tel:<?= siteEscape(preg_replace('/[^+0-9]/','',siteSetting('phone','+91 7000153244'))) ?>" class="flex items-start gap-3 text-sm hover:text-brand-orange"><i data-lucide="phone" class="w-4 h-4 text-brand-orange mt-0.5"></i><span><?= siteEscape(siteSetting('phone','+91 7000153244')) ?></span></a>
-            <a href="mailto:<?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?>" class="flex items-start gap-3 text-sm hover:text-brand-orange"><i data-lucide="mail" class="w-4 h-4 text-brand-orange mt-0.5"></i><span><?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?></span></a>
-            <div class="flex items-start gap-3 text-sm text-gray-300"><i data-lucide="map-pin" class="w-4 h-4 text-brand-orange mt-0.5 shrink-0"></i><span> <?= siteEscape(siteSetting('address','Front of Petrol Pump, House No. 2, Shravan Kanta, NZM Bypass Road, Estate, Bhopal, Madhya Pradesh 462021, India')) ?></span></div>
+            <a href="tel:<?= siteEscape(preg_replace('/[^+0-9]/','',siteSetting('phone','+91 7000153244'))) ?>" class="flex items-start gap-3 text-sm hover:text-brand-orange"><i data-lucide="phone" class="vip-contact-icon w-4 h-4 text-brand-orange shrink-0"></i><span><?= siteEscape(siteSetting('phone','+91 7000153244')) ?></span></a>
+            <a href="mailto:<?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?>" class="flex items-start gap-3 text-sm hover:text-brand-orange"><i data-lucide="mail" class="vip-contact-icon w-4 h-4 text-brand-orange shrink-0"></i><span><?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?></span></a>
+            <div class="flex items-start gap-3 text-sm text-gray-300"><i data-lucide="map-pin" class="vip-contact-icon w-4 h-4 text-brand-orange shrink-0"></i><span><?= siteEscape(siteSetting('address','Front of Petrol Pump, House No. 2, Shravan Kanta, NZM Bypass Road, Estate, Bhopal, Madhya Pradesh 462021, India')) ?></span></div>
             <?php
             $waContact = siteSetting('whatsapp','https://wa.me/917000153244');
             $hasWaContact = $waContact !== '' && siteValidUrl($waContact);

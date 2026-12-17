@@ -70,19 +70,19 @@ $basePath = isset($basePath) ? $basePath : '';
         </div>
 
         <div class="lg:col-span-3 space-y-4">
-          <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-5"><?= siteEscape(siteSetting('footer_contact','Verified Contact')) ?></p>
+          <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-5"><?= siteEscape(siteSetting('footer_contact','Contact Us')) ?></p>
           <div class="space-y-3 text-sm text-gray-300">
             <a href="tel:<?= siteEscape(preg_replace('/[^+0-9]/','',siteSetting('phone','+91 7000153244'))) ?>" class="flex items-start gap-3 hover:text-white">
-              <i data-lucide="phone" class="w-4 h-4 text-brand-orange shrink-0 mt-0.5"></i>
+              <i data-lucide="phone" class="vip-contact-icon w-4 h-4 text-brand-orange shrink-0"></i>
               <span><?= siteEscape(siteSetting('phone','+91 7000153244')) ?></span>
             </a>
             <a href="mailto:<?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?>" class="flex items-start gap-3 hover:text-white">
-              <i data-lucide="mail" class="w-4 h-4 text-brand-orange shrink-0 mt-0.5"></i>
+              <i data-lucide="mail" class="vip-contact-icon w-4 h-4 text-brand-orange shrink-0"></i>
               <span><?= siteEscape(siteSetting('email','vipdigitalhub@gmail.com')) ?></span>
             </a>
             <div class="flex items-start gap-3">
-              <i data-lucide="map-pin" class="w-4 h-4 text-brand-orange shrink-0 mt-0.5"></i>
-              <span class="leading-relaxed"> <?= siteEscape(siteSetting('address','Front of Petrol Pump, House No. 2, Shravan Kanta, NZM Bypass Road, Estate, Bhopal, Madhya Pradesh 462021, India')) ?></span>
+              <i data-lucide="map-pin" class="vip-contact-icon w-4 h-4 text-brand-orange shrink-0"></i>
+              <span class="leading-relaxed"><?= siteEscape(siteSetting('address','Front of Petrol Pump, House No. 2, Shravan Kanta, NZM Bypass Road, Estate, Bhopal, Madhya Pradesh 462021, India')) ?></span>
             </div>
           </div>
         </div>

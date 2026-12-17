@@ -69,8 +69,8 @@ function vipEnquiryForm(string $source, array $copy): array
     require_once __DIR__ . '/enquiry-options.php';
     $type = $source === 'audit' ? 'consultation' : $source;
     $options = vipEnquiryOptions($type, $copy);
-    $route = ['contact' => 'contact.php#enquiry-form', 'consultation' => 'consultation.php#enquiry-form',
-        'project' => 'start-project.php#enquiry-form', 'audit' => 'index.php#enquiry-form'][$source];
+    $route = ['contact' => 'contact#enquiry-form', 'consultation' => 'consultation#enquiry-form',
+        'project' => 'start-project#enquiry-form', 'audit' => './#enquiry-form'][$source];
 
     header('Cache-Control: no-store');
     $path = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/';

@@ -24,7 +24,7 @@
               <p class="font-mono text-xs uppercase tracking-widest text-gray-500 mb-3"><?= siteCopy($detailCopy, 'detail_17', 'Platforms & Tools') ?></p>
               <div class="flex flex-wrap gap-2"><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold"><?= siteCopy($detailCopy, 'detail_18', 'Apache / cPanel') ?></span><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold"><?= siteCopy($detailCopy, 'detail_19', 'PHP / MySQL') ?></span><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold"><?= siteCopy($detailCopy, 'detail_20', 'WordPress') ?></span><span class="px-4 py-2 rounded-full bg-white border border-gray-200 text-xs font-semibold"><?= siteCopy($detailCopy, 'detail_21', 'Performance QA') ?></span></div>
             </div>
-            <a href="../consultation.php" class="btn-primary w-full justify-center">Request Website Maintenance Proposal</a>
+            <a href="../consultation" class="btn-primary w-full justify-center">Request Website Maintenance Proposal</a>
           </div>
         </div>
       </div>
@@ -48,7 +48,7 @@
       <div class="max-w-3xl mx-auto px-4 space-y-6">
         <h2 class="font-display text-3xl sm:text-4xl font-bold"><?= siteCopy($detailCopy, 'detail_33', 'Ready to Get Started With Website Maintenance?') ?></h2>
         <div class="flex flex-wrap justify-center gap-4">
-          <a href="../start-project.php" class="btn-primary">Start a Project</a>
+          <a href="../start-project" class="btn-primary">Start a Project</a>
           <a href="https://wa.me/917000153244" target="_blank" rel="noopener noreferrer" class="btn-outline-light">WhatsApp Us</a>
         </div>
       </div>

@@ -28,6 +28,36 @@ Options -Indexes
   RewriteCond %{REQUEST_URI} ^(.*/)sitemap\.xml$
   RewriteRule ^sitemap\.xml$ %1seo-feed.php?format=sitemap [END]
 
+  # 301 redirect legacy public .php URLs (GET/HEAD only) to clean URLs
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} \s+(?:GET|HEAD)\s+[^\s]*?/index\.php(?:\?|\s) [NC]
+  RewriteCond %{REQUEST_URI} ^(.*/)index\.php$ [NC]
+  RewriteRule ^index\.php$ %1 [R=301,L,QSA]
+
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} \s+(?:GET|HEAD)\s+[^\s]*?/(services|industries|portfolio|case-studies|blog)/index\.php(?:\?|\s) [NC]
+  RewriteCond %{REQUEST_URI} ^(.*/)(?:services|industries|portfolio|case-studies|blog)/index\.php$ [NC]
+  RewriteRule ^(services|industries|portfolio|case-studies|blog)/index\.php$ %1$1 [R=301,L,QSA]
+
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} \s+(?:GET|HEAD)\s+[^\s]*?/(about|our-story|contact|consultation|start-project|privacy-policy|terms-and-conditions)\.php(?:\?|\s) [NC]
+  RewriteCond %{REQUEST_URI} ^(.*/)(?:about|our-story|contact|consultation|start-project|privacy-policy|terms-and-conditions)\.php$ [NC]
+  RewriteRule ^(about|our-story|contact|consultation|start-project|privacy-policy|terms-and-conditions)\.php$ %1$1 [R=301,L,QSA]
+
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} \s+(?:GET|HEAD)\s+[^\s]*?/(services|industries)/(?!detail\.php)([a-z0-9-]+)\.php(?:\?|\s) [NC]
+  RewriteCond %{REQUEST_URI} ^(.*/)(?:services|industries)/[a-z0-9-]+\.php$ [NC]
+  RewriteRule ^(services|industries)/(?!detail\.php$)([a-z0-9-]+)\.php$ %1$1/$2 [R=301,L,QSA]
+
+  # Internal clean-URL rewrites (explicit public routes only)
+  RewriteRule ^(about|our-story|contact|consultation|start-project|privacy-policy|terms-and-conditions)/?$ $1.php [END]
+  RewriteRule ^(services|industries|portfolio|case-studies|blog)/?$ $1/index.php [END]
+  RewriteRule ^services/([a-z0-9-]+)/?$ services/detail.php?slug=$1 [QSA,END]
+  RewriteRule ^industries/([a-z0-9-]+)/?$ industries/detail.php?slug=$1 [QSA,END]
+  RewriteRule ^portfolio/([a-z0-9-]+)/?$ portfolio/project-details.php?slug=$1 [QSA,END]
+  RewriteRule ^case-studies/([a-z0-9-]+)/?$ case-studies/case-study-details.php?slug=$1 [QSA,END]
+  RewriteRule ^blog/([a-z0-9-]+)/?$ blog/blog-details.php?slug=$1 [QSA,END]
+
   # Let Apache handle existing assets and directories. PHP returns 404 for unknown pages.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

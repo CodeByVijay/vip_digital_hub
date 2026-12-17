@@ -4,7 +4,7 @@ return [
     'home-section-02' => [
         'title' => 'Hero Banner',
         'description' => 'The first full-screen banner visitors see at the top of your homepage.',
-        'url' => '../index.php#hero-section',
+        'url' => '../#hero-section',
         'preview_type' => 'hero',
         'fields' => [
             'text_1' => ['Top Eyebrow Label', 'Small uppercase tag above the main hero headline.', 'Headlines & Messaging'],
@@ -40,7 +40,7 @@ return [
     'home-section-03' => [
         'title' => 'Platforms & Tools Marquee',
         'description' => 'Scrolling bar of advertising, analytics, and development platforms.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'marquee',
         'fields' => [
             'copy_1' => ['Section Heading', 'Title above the scrolling platform strip.', 'Headlines & Messaging'],
@@ -66,7 +66,7 @@ return [
     'home-section-04' => [
         'title' => 'Who We Are',
         'description' => 'Agency introduction section explaining your approach and core strengths.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'split',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 01 / Who We Are).', 'Headlines & Messaging'],
@@ -88,7 +88,7 @@ return [
     'home-section-05' => [
         'title' => 'Core Services Explorer',
         'description' => 'Interactive 4-tab services showcase on the homepage.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'tabs',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 02 / Our Core Services).', 'Headlines & Messaging'],
@@ -162,7 +162,7 @@ return [
     'home-section-06' => [
         'title' => 'Performance Marketing & Budget Estimator',
         'description' => 'Interactive ad budget and monthly lead estimator section.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'calculator',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 03 / Performance Marketing).', 'Headlines & Messaging'],
@@ -198,7 +198,7 @@ return [
     'home-section-07' => [
         'title' => 'Social Media & Creative Studio',
         'description' => 'Creative showcase highlighting Reels, social templates, and branding.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'split',
         'fields' => [
             'copy_5' => ['Section Label', 'Small numbered label (e.g. 04 / Social Media & Creative Studio).', 'Headlines & Messaging'],
@@ -223,7 +223,7 @@ return [
     'home-section-08' => [
         'title' => 'SEO & Organic Growth',
         'description' => 'Search engine optimization section with an illustrative Google SERP preview.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'split',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 05 / SEO & Organic Growth).', 'Headlines & Messaging'],
@@ -252,7 +252,7 @@ return [
     'home-section-09' => [
         'title' => 'Web & App Development Showcase',
         'description' => 'Interactive Before/After comparison slider and engineering highlights.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'split',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 06 / Web & App Engineering).', 'Headlines & Messaging'],
@@ -276,7 +276,7 @@ return [
     'home-section-10' => [
         'title' => 'Industries We Serve',
         'description' => 'Grid of core business industries you build digital solutions for.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'grid',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 07 / Industries We Serve).', 'Headlines & Messaging'],
@@ -314,7 +314,7 @@ return [
     'home-section-11' => [
         'title' => 'Global Reach & Target Markets',
         'description' => 'Interactive world map showing remote delivery from Bhopal to global markets.',
-        'url' => '../index.php#global-map-section',
+        'url' => '../#global-map-section',
         'preview_type' => 'map',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 08 / Global Reach).', 'Headlines & Messaging'],
@@ -339,7 +339,7 @@ return [
     'home-section-12' => [
         'title' => 'Selected Work & Portfolio',
         'description' => 'Filterable editorial portfolio gallery on the homepage.',
-        'url' => '../index.php#portfolio-section',
+        'url' => '../#portfolio-section',
         'preview_type' => 'grid',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 09 / Selected Work).', 'Headlines & Messaging'],
@@ -376,7 +376,7 @@ return [
     'home-section-13' => [
         'title' => 'Strategic Case Studies',
         'description' => 'Two side-by-side transformation frameworks showing challenge and approach.',
-        'url' => '../index.php#case-study-section',
+        'url' => '../#case-study-section',
         'preview_type' => 'grid',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 10 / Strategic Case Studies).', 'Headlines & Messaging'],
@@ -417,7 +417,7 @@ return [
     'home-section-14' => [
         'title' => 'Why Choose Us',
         'description' => 'Heading and label for the Why Choose VIP Digital Hub section (items are managed under Why Choose Us).',
-        'url' => '../index.php#why-choose-section',
+        'url' => '../#why-choose-section',
         'preview_type' => 'heading',
         'fields' => [
             'kicker_1' => ['Section Label', 'Small numbered label (e.g. 11 / Why Choose Us).', 'Headlines & Messaging'],
@@ -427,7 +427,7 @@ return [
     'home-section-15' => [
         'title' => 'Our Working Process',
         'description' => 'Heading and intro for the 7-step working process (steps are managed under Working Process).',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'heading',
         'fields' => [
             'kicker_1' => ['Section Label', 'Small numbered label (e.g. 12 / Our Working Process).', 'Headlines & Messaging'],
@@ -438,7 +438,7 @@ return [
     'home-section-18' => [
         'title' => 'Free Digital Growth Audit',
         'description' => 'Homepage consultation request form and audit checklist.',
-        'url' => '../index.php#growth-audit',
+        'url' => '../#growth-audit',
         'preview_type' => 'form',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label above the audit heading.', 'Headlines & Messaging'],
@@ -462,7 +462,7 @@ return [
     'home-section-19' => [
         'title' => 'Insights & Blog Resources',
         'description' => 'Featured editorial article and resource cards on the homepage.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'grid',
         'fields' => [
             'copy_1' => ['Section Label', 'Small numbered label (e.g. 14 / Insights & Resources).', 'Headlines & Messaging'],
@@ -490,7 +490,7 @@ return [
     'home-team' => [
         'title' => 'Team Section',
         'description' => 'Heading for the homepage team grid (team members are managed under Team Members).',
-        'url' => '../index.php#team',
+        'url' => '../#team',
         'preview_type' => 'heading',
         'fields' => [
             'heading_1' => ['Section Heading', 'Title shown above the team member cards.', 'Headlines & Messaging'],
@@ -499,7 +499,7 @@ return [
     'home-testimonials' => [
         'title' => 'Testimonials Section',
         'description' => 'Heading for client testimonials (reviews are managed under Testimonials).',
-        'url' => '../index.php#testimonials',
+        'url' => '../#testimonials',
         'preview_type' => 'heading',
         'fields' => [
             'heading_1' => ['Section Heading', 'Title shown above the client testimonial cards.', 'Headlines & Messaging'],
@@ -508,7 +508,7 @@ return [
     'home-section-20' => [
         'title' => 'Frequently Asked Questions',
         'description' => 'Heading for the homepage FAQ accordion (questions are managed under FAQs).',
-        'url' => '../index.php#faq',
+        'url' => '../#faq',
         'preview_type' => 'heading',
         'fields' => [
             'kicker_1' => ['Section Label', 'Small numbered label (e.g. 15 / Frequently Asked Questions).', 'Headlines & Messaging'],
@@ -518,7 +518,7 @@ return [
     'home-section-21' => [
         'title' => 'Final Call to Action',
         'description' => 'Bottom conversion banner encouraging visitors to book a call or start a project.',
-        'url' => '../index.php',
+        'url' => '../',
         'preview_type' => 'cta',
         'fields' => [
             'copy_1' => ['Top Label', 'Small eyebrow text above the final CTA heading.', 'Headlines & Messaging'],
@@ -535,7 +535,7 @@ return [
     'static-about' => [
         'title' => 'About Us',
         'description' => 'Agency story, philosophy, and core principles page.',
-        'url' => '../about.php',
+        'url' => '../about',
         'preview_type' => 'split',
         'fields' => [
             'button_1' => ['Breadcrumb Home Label', 'Text for the Home link in the page breadcrumb.', 'Breadcrumb'],
@@ -559,10 +559,24 @@ return [
             'link_3' => ['Services CTA Link', 'Destination for the services button.', 'Buttons & Links'],
         ],
     ],
+    'static-our-story' => [
+        'title' => 'Our Story',
+        'description' => 'Dynamic Our Story page with customizable text, image, and video sections.',
+        'url' => '../our-story',
+        'preview_type' => 'heading',
+        'fields' => [
+            'button_1' => ['Breadcrumb Home Label', 'Text for the Home link in the breadcrumb.', 'Breadcrumb'],
+            'link_1' => ['Breadcrumb Home Link', 'URL for the Home breadcrumb link.', 'Breadcrumb'],
+            'text_1' => ['Page Display Name', 'Displayed in the breadcrumb and page title without changin../our-story.', 'Hero & Intro'],
+            'copy_1' => ['Hero Eyebrow Label', 'Small label above the page heading.', 'Hero & Intro'],
+            'heading_1' => ['Page Heading', 'Main H1 headline on the Our Story page.', 'Hero & Intro'],
+            'copy_2' => ['Page Description', 'Supporting description beneath the headline.', 'Hero & Intro'],
+        ],
+    ],
     'static-contact' => [
         'title' => 'Contact Us',
         'description' => 'Contact details, direct WhatsApp channel, and enquiry form page.',
-        'url' => '../contact.php',
+        'url' => '../contact',
         'preview_type' => 'form',
         'fields' => [
             'button_1' => ['Breadcrumb Home Label', 'Text for the Home link in the breadcrumb.', 'Breadcrumb'],
@@ -584,7 +598,7 @@ return [
     'static-consultation' => [
         'title' => 'Free Consultation',
         'description' => 'Dedicated 1-on-1 strategy consultation booking page.',
-        'url' => '../consultation.php',
+        'url' => '../consultation',
         'preview_type' => 'form',
         'fields' => [
             'button_1' => ['Breadcrumb Home Label', 'Text for the Home link in the breadcrumb.', 'Breadcrumb'],
@@ -608,7 +622,7 @@ return [
     'static-start-project' => [
         'title' => 'Start Project Wizard',
         'description' => '4-step interactive project brief wizard for prospective clients.',
-        'url' => '../start-project.php',
+        'url' => '../start-project',
         'preview_type' => 'form',
         'fields' => [
             'button_1' => ['Breadcrumb Home Label', 'Text for the Home link in the breadcrumb.', 'Breadcrumb'],
@@ -648,7 +662,7 @@ return [
     'static-privacy-policy' => [
         'title' => 'Privacy Policy',
         'description' => 'Legal privacy policy explaining how visitor enquiry data is handled.',
-        'url' => '../privacy-policy.php',
+        'url' => '../privacy-policy',
         'preview_type' => 'heading',
         'fields' => [
             'button_1' => ['Breadcrumb Home Label', 'Text for the Home link in the breadcrumb.', 'Breadcrumb'],
@@ -666,7 +680,7 @@ return [
     'static-terms-and-conditions' => [
         'title' => 'Terms & Conditions',
         'description' => 'General terms governing website usage and client engagements.',
-        'url' => '../terms-and-conditions.php',
+        'url' => '../terms-and-conditions',
         'preview_type' => 'heading',
         'fields' => [
             'button_1' => ['Breadcrumb Home Label', 'Text for the Home link in the breadcrumb.', 'Breadcrumb'],

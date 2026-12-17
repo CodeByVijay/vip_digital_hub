@@ -179,14 +179,14 @@ if (!$db) {
     $rows = $query->fetchAll();
 }
 $catalogMeta = [
-    'service' => ['Manage individual service pages, tabs, and detail descriptions.', '../services/index.php'],
-    'industry' => ['Manage industry solutions shown on the Industries page and homepage.', '../industries/index.php'],
-    'project' => ['Manage portfolio showcases, concept demos, and client projects.', '../portfolio/index.php'],
-    'study' => ['Manage strategic case studies linked to your portfolio.', '../case-studies/index.php'],
-    'post' => ['Write and publish blog articles and growth playbooks.', '../blog/index.php'],
-    'category' => ['Organize blog articles into clear topic categories.', '../blog/index.php'],
-    'platform' => ['Manage marketing and technology platforms shown in the homepage marquee.', '../index.php'],
-    'team' => ['Manage team member profiles, designations, and social links.', '../index.php#team'],
+    'service' => ['Manage individual service pages, tabs, and detail descriptions.', '../services'],
+    'industry' => ['Manage industry solutions shown on the Industries page and homepage.', '../industries'],
+    'project' => ['Manage portfolio showcases, concept demos, and client projects.', '../portfolio'],
+    'study' => ['Manage strategic case studies linked to your portfolio.', '../case-studies'],
+    'post' => ['Write and publish blog articles and growth playbooks.', '../blog'],
+    'category' => ['Organize blog articles into clear topic categories.', '../blog'],
+    'platform' => ['Manage marketing and technology platforms shown in the homepage marquee.', '../'],
+    'team' => ['Manage team member profiles, designations, and social links.', '../#team'],
 ];
 [$catalogDesc, $catalogUrl] = $catalogMeta[$kind];
 $fieldHints = [

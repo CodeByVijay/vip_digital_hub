@@ -12,6 +12,8 @@ if (is_string($slug) && preg_match('/^[a-z0-9-]{1,140}$/D', $slug)) {
         }
     }
 }
+$listingDirs = ['service'=>'services','industry'=>'industries','project'=>'portfolio','study'=>'case-studies','post'=>'blog'];
+$listingUrl = $basePath . ($listingDirs[$recordKind] ?? '');
 if (!$record) {
     http_response_code(404);
     $pageTitle = 'Page Not Found';
@@ -19,11 +21,23 @@ if (!$record) {
     ?>
     <section class="bg-brand-black text-white pt-32 pb-24">
       <div class="max-w-5xl mx-auto px-4"><h1 class="font-display text-4xl font-bold">Page Not Found</h1>
-      <a class="btn-primary mt-6" href="index.php">Back to the listing</a></div>
+      <a class="btn-primary mt-6" href="<?= siteEscape($listingUrl) ?>">Back to the listing</a></div>
     </section>
     <?php
     include __DIR__ . '/footer.php';
     return;
+}
+
+if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)
+    && preg_match('~/(?:detail|project-details|case-study-details|blog-details)\.php\b~i', $_SERVER['REQUEST_URI'] ?? '')) {
+    $target = siteRecordUrl($record, $basePath);
+    $extraQuery = $_GET;
+    unset($extraQuery['slug']);
+    if ($extraQuery) {
+        $target .= '?' . http_build_query($extraQuery);
+    }
+    header('Location: ' . $target, true, 301);
+    exit;
 }
 
 $labels = ['service'=>'Services','industry'=>'Industries','project'=>'Portfolio','study'=>'Case Studies','post'=>'Insights'];
@@ -37,7 +51,7 @@ include __DIR__ . '/header.php';
 ?>
 <section class="bg-brand-black text-white pt-32 pb-16 lg:pt-40 lg:pb-24 bg-editorial-grid">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href="../index.php" class="hover:text-white">Home</a> / <a href="index.php" class="hover:text-white"><?= siteEscape($labels[$recordKind]) ?></a> / <span class="text-white"><?= siteEscape($record['title']) ?></span></nav>
+    <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href="<?= siteEscape($basePath) ?>" class="hover:text-white">Home</a> / <a href="<?= siteEscape($listingUrl) ?>" class="hover:text-white"><?= siteEscape($labels[$recordKind]) ?></a> / <span class="text-white"><?= siteEscape($record['title']) ?></span></nav>
     <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3"><?= siteEscape($recordKind === 'project' ? ($record['is_concept'] ? 'Concept Showcase' : 'Client Project') : $labels[$recordKind]) ?></p>
     <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight max-w-4xl"><?= siteEscape($record['title']) ?></h1>
     <p class="text-base sm:text-lg text-gray-300 max-w-2xl mt-5 leading-relaxed"><?= siteCopy($detailCopy, 'intro', $record['excerpt']) ?></p>

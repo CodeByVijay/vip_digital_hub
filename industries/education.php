@@ -15,7 +15,7 @@ include __DIR__ . '/../includes/header.php';
 ?>
 <section class="bg-brand-black text-white pt-32 pb-16 lg:pt-40 lg:pb-24 bg-editorial-grid">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href="../index.php" class="hover:text-white">Home</a> / <a href="index.php" class="hover:text-white">Industries</a> / <span class="text-white">Education & EdTech</span></nav>
+        <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href="../" class="hover:text-white">Home</a> / <a href="../industries" class="hover:text-white">Industries</a> / <span class="text-white">Education & EdTech</span></nav>
         <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">Industry / Education & EdTech</p>
         <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight max-w-4xl">Digital Solutions for Education & EdTech.</h1>
         <p class="text-base sm:text-lg text-gray-300 max-w-2xl mt-5 leading-relaxed">Increase student admissions, webinar registrations, and course enquiries.</p>
@@ -26,8 +26,8 @@ include __DIR__ . '/../includes/header.php';
         <h2 class="font-display text-3xl font-bold">How We Help Education & EdTech Businesses Grow</h2>
         <ul class="grid grid-cols-1 md:grid-cols-3 gap-5"><li class="p-5 rounded-2xl bg-brand-offwhite border border-gray-200 flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-orange shrink-0"></i><span class="font-medium">Admission & counseling lead funnels</span></li><li class="p-5 rounded-2xl bg-brand-offwhite border border-gray-200 flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-orange shrink-0"></i><span class="font-medium">SEO for courses and institutes</span></li><li class="p-5 rounded-2xl bg-brand-offwhite border border-gray-200 flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-orange shrink-0"></i><span class="font-medium">High-impact social video & static creatives</span></li></ul>
         <div class="pt-4 flex flex-wrap gap-4">
-          <a href="../consultation.php" class="btn-primary">Book Industry Consultation</a>
-          <a href="../start-project.php" class="btn-outline-dark">Start a Project</a>
+          <a href="../consultation" class="btn-primary">Book Industry Consultation</a>
+          <a href="../start-project" class="btn-outline-dark">Start a Project</a>
         </div>
       </div>
     </section>

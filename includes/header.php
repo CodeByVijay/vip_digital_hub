@@ -102,7 +102,7 @@ if (!function_exists('assetUrl')) {
   <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 lg:h-20">
-        <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0" aria-label="<?= siteEscape(siteSetting('company_name', 'VIP Digital Hub')) ?> Home">
+        <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" class="flex items-center gap-2.5 sm:gap-3.5 group shrink-0" aria-label="<?= siteEscape(siteSetting('company_name', 'VIP Digital Hub')) ?> Home">
           <img src="<?php echo siteEscape(siteImage(siteSetting('logo','assets/images/logos/company-logo.jpg'), $basePath)); ?>" alt="" width="46" height="46" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-contain p-0.5 bg-white border-2 border-brand-orange shadow-md shrink-0">
           <span class="font-display font-bold text-base sm:text-xl lg:text-2xl tracking-tight text-white whitespace-nowrap">
             <?= siteEscape(siteSetting('brand_wordmark','VipDigital')) ?><span class="text-brand-gradient"><?= siteEscape(siteSetting('brand_suffix','Hub')) ?></span>
@@ -111,8 +111,8 @@ if (!function_exists('assetUrl')) {
 
         <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
           <?php if (siteDb()): $mobileNav = false; include __DIR__ . '/header-links.php'; else: ?>
-          <a href="<?php echo $basePath; ?>index.php" class="text-sm font-medium <?php echo navClass('home', $activeNav); ?>">Home</a>
-          <a href="<?php echo $basePath; ?>about.php" class="text-sm font-medium <?php echo navClass('about', $activeNav); ?>">About Us</a>
+          <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" class="text-sm font-medium <?php echo navClass('home', $activeNav); ?>">Home</a>
+          <a href="<?php echo $basePath; ?>about" class="text-sm font-medium <?php echo navClass('about', $activeNav); ?>">About Us</a>
 
           <!-- Services Mega Menu -->
           <div class="relative mega-menu-trigger">
@@ -125,22 +125,22 @@ if (!function_exists('assetUrl')) {
                 <div>
                   <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">01 / Growth &amp; Ads</p>
                   <ul class="space-y-2 text-sm">
-                    <li><a href="<?php echo $basePath; ?>services/performance-marketing.php" class="block py-1 text-gray-300 hover:text-white">Performance Marketing</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/meta-ads.php" class="block py-1 text-gray-300 hover:text-white">Meta Ads (FB &amp; IG)</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/google-ads.php" class="block py-1 text-gray-300 hover:text-white">Google Ads</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/seo.php" class="block py-1 text-gray-300 hover:text-white">Search Engine Optimization</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/lead-generation.php" class="block py-1 text-gray-300 hover:text-white">Lead Generation</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/performance-marketing" class="block py-1 text-gray-300 hover:text-white">Performance Marketing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/meta-ads" class="block py-1 text-gray-300 hover:text-white">Meta Ads (FB &amp; IG)</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/google-ads" class="block py-1 text-gray-300 hover:text-white">Google Ads</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/seo" class="block py-1 text-gray-300 hover:text-white">Search Engine Optimization</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/lead-generation" class="block py-1 text-gray-300 hover:text-white">Lead Generation</a></li>
                   </ul>
                 </div>
                 <div>
                   <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">02 / Social &amp; Creative</p>
                   <ul class="space-y-2 text-sm">
-                    <li><a href="<?php echo $basePath; ?>services/social-media-marketing.php" class="block py-1 text-gray-300 hover:text-white">Social Media Marketing</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/branding.php" class="block py-1 text-gray-300 hover:text-white">Branding &amp; Identity</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/graphic-designing.php" class="block py-1 text-gray-300 hover:text-white">Graphic Designing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/social-media-marketing" class="block py-1 text-gray-300 hover:text-white">Social Media Marketing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/branding" class="block py-1 text-gray-300 hover:text-white">Branding &amp; Identity</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/graphic-designing" class="block py-1 text-gray-300 hover:text-white">Graphic Designing</a></li>
                   </ul>
                   <div class="mt-5 pt-4 border-t border-gray-800">
-                    <a href="<?php echo $basePath; ?>services/index.php" class="inline-flex items-center gap-2 text-xs font-display font-semibold text-brand-orange hover:underline">
+                    <a href="<?php echo $basePath; ?>services" class="inline-flex items-center gap-2 text-xs font-display font-semibold text-brand-orange hover:underline">
                       View All 13 Services <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                   </div>
@@ -148,21 +148,21 @@ if (!function_exists('assetUrl')) {
                 <div>
                   <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">03 / Web &amp; App</p>
                   <ul class="space-y-2 text-sm">
-                    <li><a href="<?php echo $basePath; ?>services/website-designing.php" class="block py-1 text-gray-300 hover:text-white">Website Designing</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/web-development.php" class="block py-1 text-gray-300 hover:text-white">Web Development</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/ecommerce-development.php" class="block py-1 text-gray-300 hover:text-white">E-commerce Development</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/android-app-development.php" class="block py-1 text-gray-300 hover:text-white">Android App Development</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/website-maintenance.php" class="block py-1 text-gray-300 hover:text-white">Website Maintenance</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/website-designing" class="block py-1 text-gray-300 hover:text-white">Website Designing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/web-development" class="block py-1 text-gray-300 hover:text-white">Web Development</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/ecommerce-development" class="block py-1 text-gray-300 hover:text-white">E-commerce Development</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/android-app-development" class="block py-1 text-gray-300 hover:text-white">Android App Development</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/website-maintenance" class="block py-1 text-gray-300 hover:text-white">Website Maintenance</a></li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
 
-          <a href="<?php echo $basePath; ?>industries/index.php" class="text-sm font-medium <?php echo navClass('industries', $activeNav); ?>">Industries</a>
-          <a href="<?php echo $basePath; ?>portfolio/index.php" class="text-sm font-medium <?php echo navClass('portfolio', $activeNav); ?>">Our Work</a>
-          <a href="<?php echo $basePath; ?>blog/index.php" class="text-sm font-medium <?php echo navClass('blog', $activeNav); ?>">Insights</a>
-          <a href="<?php echo $basePath; ?>contact.php" class="text-sm font-medium <?php echo navClass('contact', $activeNav); ?>">Contact Us</a>
+          <a href="<?php echo $basePath; ?>industries" class="text-sm font-medium <?php echo navClass('industries', $activeNav); ?>">Industries</a>
+          <a href="<?php echo $basePath; ?>portfolio" class="text-sm font-medium <?php echo navClass('portfolio', $activeNav); ?>">Our Work</a>
+          <a href="<?php echo $basePath; ?>blog" class="text-sm font-medium <?php echo navClass('blog', $activeNav); ?>">Insights</a>
+          <a href="<?php echo $basePath; ?>contact" class="text-sm font-medium <?php echo navClass('contact', $activeNav); ?>">Contact Us</a>
                   <?php endif; ?>
         </nav>
 
@@ -182,7 +182,7 @@ if (!function_exists('assetUrl')) {
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer" class="fixed inset-0 z-50 bg-brand-black text-white hidden flex-col p-6 overflow-hidden" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
     <div class="flex items-center justify-between flex-shrink-0">
-      <a href="<?php echo $basePath; ?>index.php" class="flex items-center gap-3"><img src="<?php echo siteEscape(siteImage(siteSetting('logo','assets/images/logos/company-logo.jpg'), $basePath)); ?>" alt="" width="38" height="38" class="w-9 h-9 rounded-full object-contain p-0.5 bg-white"><span class="font-display font-bold text-lg"><?= siteEscape(siteSetting('brand_wordmark','VipDigital')) ?><span class="text-brand-gradient"><?= siteEscape(siteSetting('brand_suffix','Hub')) ?></span></span></a>
+      <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" class="flex items-center gap-3"><img src="<?php echo siteEscape(siteImage(siteSetting('logo','assets/images/logos/company-logo.jpg'), $basePath)); ?>" alt="" width="38" height="38" class="w-9 h-9 rounded-full object-contain p-0.5 bg-white"><span class="font-display font-bold text-lg"><?= siteEscape(siteSetting('brand_wordmark','VipDigital')) ?><span class="text-brand-gradient"><?= siteEscape(siteSetting('brand_suffix','Hub')) ?></span></span></a>
       <button id="mobile-menu-close" type="button" class="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center hover:border-brand-orange" aria-label="Close navigation menu">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
@@ -190,42 +190,42 @@ if (!function_exists('assetUrl')) {
 
     <nav class="flex-1 min-h-0 overflow-y-auto my-8 space-y-4" aria-label="Mobile Navigation">
           <?php if (siteDb()): $mobileNav = true; include __DIR__ . '/header-links.php'; else: ?>
-      <a href="<?php echo $basePath; ?>index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Home</a>
-      <a href="<?php echo $basePath; ?>about.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">About Us</a>
+      <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" class="block font-display text-2xl font-semibold hover:text-brand-orange">Home</a>
+      <a href="<?php echo $basePath; ?>about" class="block font-display text-2xl font-semibold hover:text-brand-orange">About Us</a>
       <div>
         <button id="mobile-services-toggle" type="button" class="w-full flex items-center justify-between font-display text-2xl font-semibold hover:text-brand-orange" aria-expanded="false">
           <span>Services</span>
           <i data-lucide="chevron-down" class="w-5 h-5"></i>
         </button>
         <div id="mobile-services-list" class="hidden mt-3 pl-4 border-l border-gray-800 space-y-2 text-sm text-gray-300">
-          <a href="<?php echo $basePath; ?>services/index.php" class="block py-1 text-brand-orange font-semibold">All Services Overview</a>
-          <a href="<?php echo $basePath; ?>services/performance-marketing.php" class="block py-1">Performance Marketing</a>
-          <a href="<?php echo $basePath; ?>services/meta-ads.php" class="block py-1">Meta Ads</a>
-          <a href="<?php echo $basePath; ?>services/google-ads.php" class="block py-1">Google Ads</a>
-          <a href="<?php echo $basePath; ?>services/seo.php" class="block py-1">SEO</a>
-          <a href="<?php echo $basePath; ?>services/social-media-marketing.php" class="block py-1">Social Media Marketing</a>
-          <a href="<?php echo $basePath; ?>services/lead-generation.php" class="block py-1">Lead Generation</a>
-          <a href="<?php echo $basePath; ?>services/website-designing.php" class="block py-1">Website Designing</a>
-          <a href="<?php echo $basePath; ?>services/web-development.php" class="block py-1">Web Development</a>
-          <a href="<?php echo $basePath; ?>services/ecommerce-development.php" class="block py-1">E-commerce Development</a>
-          <a href="<?php echo $basePath; ?>services/android-app-development.php" class="block py-1">Android App Development</a>
-          <a href="<?php echo $basePath; ?>services/graphic-designing.php" class="block py-1">Graphic Designing</a>
-          <a href="<?php echo $basePath; ?>services/branding.php" class="block py-1">Branding &amp; Identity</a>
-          <a href="<?php echo $basePath; ?>services/website-maintenance.php" class="block py-1">Website Maintenance</a>
+          <a href="<?php echo $basePath; ?>services" class="block py-1 text-brand-orange font-semibold">All Services Overview</a>
+          <a href="<?php echo $basePath; ?>services/performance-marketing" class="block py-1">Performance Marketing</a>
+          <a href="<?php echo $basePath; ?>services/meta-ads" class="block py-1">Meta Ads</a>
+          <a href="<?php echo $basePath; ?>services/google-ads" class="block py-1">Google Ads</a>
+          <a href="<?php echo $basePath; ?>services/seo" class="block py-1">SEO</a>
+          <a href="<?php echo $basePath; ?>services/social-media-marketing" class="block py-1">Social Media Marketing</a>
+          <a href="<?php echo $basePath; ?>services/lead-generation" class="block py-1">Lead Generation</a>
+          <a href="<?php echo $basePath; ?>services/website-designing" class="block py-1">Website Designing</a>
+          <a href="<?php echo $basePath; ?>services/web-development" class="block py-1">Web Development</a>
+          <a href="<?php echo $basePath; ?>services/ecommerce-development" class="block py-1">E-commerce Development</a>
+          <a href="<?php echo $basePath; ?>services/android-app-development" class="block py-1">Android App Development</a>
+          <a href="<?php echo $basePath; ?>services/graphic-designing" class="block py-1">Graphic Designing</a>
+          <a href="<?php echo $basePath; ?>services/branding" class="block py-1">Branding &amp; Identity</a>
+          <a href="<?php echo $basePath; ?>services/website-maintenance" class="block py-1">Website Maintenance</a>
         </div>
       </div>
-      <a href="<?php echo $basePath; ?>industries/index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Industries</a>
-      <a href="<?php echo $basePath; ?>portfolio/index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Our Work</a>
-      <a href="<?php echo $basePath; ?>case-studies/index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Case Studies</a>
-      <a href="<?php echo $basePath; ?>blog/index.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Insights</a>
-      <a href="<?php echo $basePath; ?>contact.php" class="block font-display text-2xl font-semibold hover:text-brand-orange">Contact Us</a>
+      <a href="<?php echo $basePath; ?>industries" class="block font-display text-2xl font-semibold hover:text-brand-orange">Industries</a>
+      <a href="<?php echo $basePath; ?>portfolio" class="block font-display text-2xl font-semibold hover:text-brand-orange">Our Work</a>
+      <a href="<?php echo $basePath; ?>case-studies" class="block font-display text-2xl font-semibold hover:text-brand-orange">Case Studies</a>
+      <a href="<?php echo $basePath; ?>blog" class="block font-display text-2xl font-semibold hover:text-brand-orange">Insights</a>
+      <a href="<?php echo $basePath; ?>contact" class="block font-display text-2xl font-semibold hover:text-brand-orange">Contact Us</a>
               <?php endif; ?>
         </nav>
 
     <div class="pt-6 border-t border-gray-800 space-y-4 flex-shrink-0">
       <div class="flex flex-col sm:flex-row gap-3">
-        <a href="<?php echo $basePath; ?>consultation.php" class="btn-primary w-full justify-center">Book Free Consultation</a>
-        <a href="<?php echo $basePath; ?>start-project.php" class="btn-outline-light w-full justify-center">Start a Project</a>
+        <a href="<?php echo $basePath; ?>consultation" class="btn-primary w-full justify-center">Book Free Consultation</a>
+        <a href="<?php echo $basePath; ?>start-project" class="btn-outline-light w-full justify-center">Start a Project</a>
       </div>
       <div class="text-xs text-gray-400 flex flex-wrap gap-4">
         <a href="tel:<?= siteEscape(preg_replace('/[^+0-9]/','',siteSetting('phone','+91 7000153244'))) ?>"><?= siteEscape(siteSetting('phone','+91 7000153244')) ?></a>

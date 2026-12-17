@@ -44,9 +44,57 @@ function siteValidUrl(string $url): bool
         && preg_match('~^(?:\#|/?[a-z0-9])[-a-z0-9_./%?&=+#,;\x7e]*$~iD', $url) === 1;
 }
 
+function siteCleanPath(string $url): string
+{
+    $url = ltrim($url, '/');
+    if ($url === '' || preg_match('~^(?:admin(?:/|$)|assets/|config/|includes/|image\.php|video\.php|seo-feed\.php|404\.php)~i', $url)) {
+        return $url;
+    }
+    $fragment = '';
+    $hashPos = strpos($url, '#');
+    if ($hashPos !== false) {
+        $fragment = substr($url, $hashPos);
+        $url = substr($url, 0, $hashPos);
+    }
+    $query = '';
+    $qPos = strpos($url, '?');
+    if ($qPos !== false) {
+        $query = substr($url, $qPos + 1);
+        $url = substr($url, 0, $qPos);
+    }
+    $clean = $url;
+    if ($url === 'index.php') {
+        $clean = '';
+    } elseif (preg_match('~^(services|industries|portfolio|case-studies|blog)/index\.php$~', $url, $m)) {
+        $clean = $m[1];
+    } elseif (preg_match('~^(services|industries)/detail\.php$~', $url, $m)
+        || preg_match('~^(portfolio)/project-details\.php$~', $url, $m)
+        || preg_match('~^(case-studies)/case-study-details\.php$~', $url, $m)
+        || preg_match('~^(blog)/blog-details\.php$~', $url, $m)) {
+        parse_str($query, $params);
+        if (isset($params['slug']) && is_string($params['slug']) && preg_match('/^[a-z0-9-]+$/D', $params['slug'])) {
+            $clean = $m[1] . '/' . rawurlencode($params['slug']);
+            unset($params['slug']);
+            $query = http_build_query($params);
+        }
+    } elseif (preg_match('~^(services|industries)/([a-z0-9-]+)\.php$~', $url, $m)) {
+        $clean = $m[1] . '/' . $m[2];
+    } elseif (preg_match('~^(about|our-story|contact|consultation|start-project|privacy-policy|terms-and-conditions)\.php$~', $url, $m)) {
+        $clean = $m[1];
+    }
+    return $clean . ($query !== '' ? '?' . $query : '') . $fragment;
+}
+
 function siteUrl(string $url, string $basePath = ''): string
 {
-    return preg_match('~^(?:https?://|#)~i', $url) ? $url : $basePath . ltrim($url, '/');
+    if (preg_match('~^(?:https?://|#|mailto:|tel:)~i', $url)) {
+        return $url;
+    }
+    $clean = siteCleanPath($url);
+    if ($clean === '' || $clean[0] === '#' || $clean[0] === '?') {
+        return ($basePath !== '' ? $basePath : './') . $clean;
+    }
+    return $basePath . $clean;
 }
 
 function siteImage(string $image, string $basePath = ''): string
@@ -128,15 +176,15 @@ function siteRecords(string $kind, string $placement = ''): array
 
 function siteRecordUrl(array $record, string $basePath = ''): string
 {
-    $routes = [
-        'service' => 'services/detail.php', 'industry' => 'industries/detail.php',
-        'project' => 'portfolio/project-details.php', 'study' => 'case-studies/case-study-details.php',
-        'post' => 'blog/blog-details.php',
+    $dirs = [
+        'service' => 'services',
+        'industry' => 'industries',
+        'project' => 'portfolio',
+        'study' => 'case-studies',
+        'post' => 'blog',
     ];
-    if (in_array($record['kind'], ['service', 'industry'], true) && $record['legacy_slug'] === $record['slug']) {
-        return $basePath . dirname($routes[$record['kind']]) . '/' . rawurlencode($record['slug']) . '.php';
-    }
-    return $basePath . $routes[$record['kind']] . '?slug=' . rawurlencode($record['slug']);
+    $dir = $dirs[$record['kind']] ?? $record['kind'];
+    return $basePath . $dir . '/' . rawurlencode($record['slug']);
 }
 
 function siteLinks(string $placement): array
@@ -174,7 +222,7 @@ function siteLinks(string $placement): array
 
 function siteLinkUsesMegaMenu(array $link): bool
 {
-    return ltrim($link['url'], '/') === 'services/index.php';
+    return in_array(ltrim($link['url'], '/'), ['services/index.php', 'services'], true);
 }
 
 function siteLinkAttributes(array $link, string $basePath): string

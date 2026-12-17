@@ -2,6 +2,7 @@
 
 return [
     'static-about' => 'About Us',
+    'static-our-story' => 'Our Story',
     'static-contact' => 'Contact',
     'static-consultation' => 'Free Consultation',
     'static-start-project' => 'Start Project',

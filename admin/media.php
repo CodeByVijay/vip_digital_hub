@@ -46,6 +46,17 @@ if (!$db) {
                     throw $error;
                 }
             }
+            try {
+                $storyUse = $db->prepare('SELECT 1 FROM site_story_sections WHERE image = ? LIMIT 1');
+                $storyUse->execute([$reference]);
+                if ($storyUse->fetchColumn()) {
+                    throw new InvalidArgumentException('This image is still used in an Our Story section.');
+                }
+            } catch (PDOException $error) {
+                if ($error->getCode() !== '42S02') {
+                    throw $error;
+                }
+            }
             $db->prepare('DELETE FROM site_media WHERE id = ?')->execute([$id]);
         } else {
             $name = siteEditorInput('name');

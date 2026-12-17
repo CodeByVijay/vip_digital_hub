@@ -15,7 +15,7 @@ include __DIR__ . '/../includes/header.php';
 ?>
 <section class="bg-brand-black text-white pt-32 pb-16 lg:pt-40 lg:pb-24 bg-editorial-grid">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href="../index.php" class="hover:text-white">Home</a> / <a href="index.php" class="hover:text-white">Portfolio</a> / <span class="text-white">Project Details</span></nav>
+        <nav aria-label="Breadcrumb" class="font-mono text-xs text-gray-400 mb-6"><a href="../" class="hover:text-white">Home</a> / <a href="../portfolio" class="hover:text-white">Portfolio</a> / <span class="text-white">Project Details</span></nav>
         <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">Concept Showcase</p>
         <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight max-w-4xl">Atelier Direct — Luxury D2C Storefront</h1>
         <p class="text-base sm:text-lg text-gray-300 max-w-2xl mt-5 leading-relaxed">A conversion-focused e-commerce storefront and packaging system built for urban Indian and international shoppers.</p>
@@ -32,7 +32,7 @@ include __DIR__ . '/../includes/header.php';
           <div class="p-6 rounded-2xl bg-brand-offwhite border border-gray-200 space-y-3">
             <p class="font-mono text-xs uppercase text-brand-orange">Deliverables</p>
             <ul class="text-sm space-y-2 text-gray-700"><li>Brand Identity System</li><li>UI/UX Architecture</li><li>Responsive Storefront</li><li>Meta Pixel Event Setup</li></ul>
-            <a href="../start-project.php" class="btn-primary w-full justify-center text-xs py-2.5 mt-4">Start Similar Project</a>
+            <a href="../start-project" class="btn-primary w-full justify-center text-xs py-2.5 mt-4">Start Similar Project</a>
           </div>
         </div>
       </div>

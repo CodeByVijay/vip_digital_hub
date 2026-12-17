@@ -10,6 +10,7 @@ require_once __DIR__ . '/site-data.php';
 const VIP_SEO_ROUTES = [
     'index.php' => ['Homepage', 'Global Digital Marketing, Creative & Technology Agency', 'Digital marketing, branding, and web and app development for businesses in India and around the world.', ''],
     'about.php' => ['About Us', 'About Us', 'Meet the digital marketing, creative and technology team serving businesses in India and internationally.', 'static-about'],
+    'our-story.php' => ['Our Story', 'Our Story', 'Learn more about VIP Digital Hub.', 'static-our-story'],
     'contact.php' => ['Contact Us', 'Contact Us', 'Contact our team about digital marketing, design or development by phone, email, WhatsApp or enquiry form.', 'static-contact'],
     'consultation.php' => ['Free Consultation', 'Free Consultation', 'Request a free digital growth consultation to discuss your goals, target audience and website.', 'static-consultation'],
     'start-project.php' => ['Start a Project', 'Start a Project', 'Share your brief for digital marketing, website, e-commerce or mobile app development.', 'static-start-project'],
@@ -124,7 +125,7 @@ function vipSeoPage(string $route, ?array $record = null, bool $active = true): 
     [$name, $title, $description, $contentKey] = VIP_SEO_ROUTES[$route];
     $copy = $contentKey === '' ? [] : sitePage($contentKey);
     return ['key' => $route, 'name' => $name, 'title' => $title,
-        'description' => $copy['fields']['copy_2'] ?? $description, 'path' => $route === 'index.php' ? '' : $route,
+        'description' => $copy['fields']['copy_2'] ?? $description, 'path' => siteCleanPath($route),
         'kind' => 'page', 'active' => (bool) ($copy['is_active'] ?? true), 'image' => '', 'record' => null];
 }
 
@@ -148,6 +149,15 @@ function vipSeoInventory(bool $includeUnpublished = false): array
     return $pages;
 }
 
+function vipSeoNormalizeCanonical(string $canonical, string $base): string
+{
+    $prefix = rtrim($base, '/') . '/';
+    if (stripos($canonical, $prefix) === 0) {
+        return vipSeoJoin($base, siteCleanPath(substr($canonical, strlen($prefix))));
+    }
+    return $canonical;
+}
+
 function vipSeoMetadata(array $page, array $global, array $saved, string $base): array
 {
     $name = siteSetting('company_name');
@@ -159,11 +169,14 @@ function vipSeoMetadata(array $page, array $global, array $saved, string $base):
     if ($page['key'] === 'index.php' && $global['default_description'] !== '') {
         $description = $global['default_description'];
     }
+    $canonical = isset($saved['canonical']) && $saved['canonical'] !== ''
+        ? vipSeoNormalizeCanonical($saved['canonical'], $base)
+        : vipSeoJoin($base, $page['path']);
     $meta = [
         'title' => $saved['title'] ?? $title,
         'description' => $saved['description'] ?? ($page['key'] === 'index.php' && $global['default_description'] !== ''
             ? $description : mb_strimwidth($description ?: ($global['default_description'] ?: siteSetting('company_description')), 0, 175, '…', 'UTF-8')),
-        'canonical' => $saved['canonical'] ?? vipSeoJoin($base, $page['path']),
+        'canonical' => $canonical,
         'index' => $saved['index'] ?? 'index', 'follow' => $saved['follow'] ?? 'follow',
         'og_image' => $saved['og_image'] ?? ($page['image'] ?: ($global['default_image'] ?: siteSetting('logo'))),
     ];
@@ -189,7 +202,10 @@ function vipSeoSitemap(array $global): array
     foreach (vipSeoInventory() as $page) {
         $saved = $overrides[$page['key']] ?? [];
         $default = vipSeoJoin($global['base_url'], $page['path']);
-        if ($page['active'] && ($saved['index'] ?? 'index') === 'index' && ($saved['canonical'] ?? $default) === $default) {
+        $savedCanonical = isset($saved['canonical']) && $saved['canonical'] !== ''
+            ? vipSeoNormalizeCanonical($saved['canonical'], $global['base_url'])
+            : $default;
+        if ($page['active'] && ($saved['index'] ?? 'index') === 'index' && $savedCanonical === $default) {
             $urls[] = $default;
         }
     }

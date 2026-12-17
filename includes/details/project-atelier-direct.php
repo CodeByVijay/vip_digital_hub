@@ -10,7 +10,7 @@
           <div class="p-6 rounded-2xl bg-brand-offwhite border border-gray-200 space-y-3">
             <p class="font-mono text-xs uppercase text-brand-orange"><?= siteCopy($detailCopy, 'detail_3', 'Deliverables') ?></p>
             <ul class="text-sm space-y-2 text-gray-700"><li><?= siteCopy($detailCopy, 'detail_4', 'Brand Identity System') ?></li><li><?= siteCopy($detailCopy, 'detail_5', 'UI/UX Architecture') ?></li><li><?= siteCopy($detailCopy, 'detail_6', 'Responsive Storefront') ?></li><li><?= siteCopy($detailCopy, 'detail_7', 'Meta Pixel Event Setup') ?></li></ul>
-            <a href="../start-project.php" class="btn-primary w-full justify-center text-xs py-2.5 mt-4">Start Similar Project</a>
+            <a href="../start-project" class="btn-primary w-full justify-center text-xs py-2.5 mt-4">Start Similar Project</a>
           </div>
         </div>
       </div>

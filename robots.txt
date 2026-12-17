@@ -1,0 +1,8 @@
+# Staging / Development configuration (do not index until production launch)
+User-agent: *
+Disallow: /
+
+# Production configuration (uncomment on live deployment and remove Disallow: /):
+# User-agent: *
+# Allow: /
+# Sitemap: https://vipdigitalhub.com/sitemap.xml

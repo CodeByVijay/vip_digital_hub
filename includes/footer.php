@@ -101,10 +101,10 @@ $basePath = isset($basePath) ? $basePath : '';
     </a>
   </div>
 
-  <!-- Local Vendor & App Scripts (Zero CDN) -->
-  <script src="<?php echo $basePath; ?>assets/js/vendor/jquery.min.js" defer></script>
-  <script src="<?php echo $basePath; ?>assets/js/vendor/gsap.min.js" defer></script>
-  <script src="<?php echo $basePath; ?>assets/js/vendor/lucide.min.js" defer></script>
-  <script src="<?php echo $basePath; ?>assets/js/main.js" defer></script>
+  <!-- Local Vendor & App Scripts (Zero CDN, Automatic filemtime Cache Busting) -->
+  <script src="<?php echo assetUrl('assets/js/vendor/jquery.min.js', $basePath); ?>" defer></script>
+  <script src="<?php echo assetUrl('assets/js/vendor/gsap.min.js', $basePath); ?>" defer></script>
+  <script src="<?php echo assetUrl('assets/js/vendor/lucide.min.js', $basePath); ?>" defer></script>
+  <script src="<?php echo assetUrl('assets/js/main.js', $basePath); ?>" defer></script>
 </body>
 </html>

@@ -8,6 +8,15 @@ $activeNav = isset($activeNav) ? $activeNav : '';
 function navClass($key, $activeNav) {
   return $key === $activeNav ? 'text-brand-orange' : 'hover:text-brand-orange transition-colors';
 }
+
+if (!function_exists('assetUrl')) {
+  function assetUrl($path, $basePath = '') {
+    $cleanPath = ltrim($path, '/');
+    $fullFile = dirname(__DIR__) . '/' . $cleanPath;
+    $ver = file_exists($fullFile) ? filemtime($fullFile) : '1';
+    return $basePath . $cleanPath . '?v=' . $ver;
+  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,10 +37,10 @@ function navClass($key, $activeNav) {
 
   <link rel="icon" type="image/jpeg" href="<?php echo $basePath; ?>assets/images/logos/company-logo.jpg">
 
-  <!-- Local Stylesheets (Zero CDN) -->
-  <link rel="stylesheet" href="<?php echo $basePath; ?>assets/css/fonts.css">
-  <link rel="stylesheet" href="<?php echo $basePath; ?>assets/css/tailwind.min.css">
-  <link rel="stylesheet" href="<?php echo $basePath; ?>assets/css/style.css">
+  <!-- Local Stylesheets (Zero CDN, Automatic filemtime Cache Busting) -->
+  <link rel="stylesheet" href="<?php echo assetUrl('assets/css/fonts.css', $basePath); ?>">
+  <link rel="stylesheet" href="<?php echo assetUrl('assets/css/tailwind.min.css', $basePath); ?>">
+  <link rel="stylesheet" href="<?php echo assetUrl('assets/css/style.css', $basePath); ?>">
   <?php if (!empty($extraHead)) { echo $extraHead; } ?>
 </head>
 <body class="bg-white text-brand-black">

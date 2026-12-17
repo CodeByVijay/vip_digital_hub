@@ -48,9 +48,9 @@
               <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i><span><?= siteCopy($copy, 'text_5', 'Brand Communication') ?></span></div>
               <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i><span><?= siteCopy($copy, 'text_6', 'Graphic & Visual Design') ?></span></div>
             </div>
-            <div class="pt-2 flex flex-wrap gap-4">
-              <a href="<?= siteEscape(siteUrl($copy['link_1'] ?? 'services/social-media-marketing.php', $basePath)) ?>" class="btn-primary">Explore Social Studio</a>
-              <a href="<?= siteEscape(siteUrl($copy['link_2'] ?? 'services/branding.php', $basePath)) ?>" class="btn-outline-dark">Branding Services</a>
+            <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+              <a href="<?= siteEscape(siteUrl($copy['link_1'] ?? 'services/social-media-marketing.php', $basePath)) ?>" class="btn-primary w-full sm:w-auto">Explore Social Studio</a>
+              <a href="<?= siteEscape(siteUrl($copy['link_2'] ?? 'services/branding.php', $basePath)) ?>" class="btn-outline-dark w-full sm:w-auto">Branding Services</a>
             </div>
           </div>
         </div>

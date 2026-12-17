@@ -18,7 +18,7 @@ include __DIR__ . '/includes/header.php';
         <p class="text-base sm:text-lg text-gray-300 max-w-2xl mt-5 leading-relaxed"><?= siteCopy($copy, 'copy_2', 'Get actionable recommendations on your website UX, paid ads, SEO, and conversion strategy—tailored to your business and market.') ?></p>
       </div>
     </section>
-    <section class="py-20 bg-brand-offwhite">
+    <section class="py-12 pb-24 sm:py-16 lg:py-20 bg-brand-offwhite">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <form method="post" id="enquiry-form" data-validate-form class="bg-white p-8 sm:p-10 rounded-3xl border border-gray-200 shadow-xl space-y-5" novalidate>
               <?= vipFormMarkup($form) ?>

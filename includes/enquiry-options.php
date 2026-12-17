@@ -13,6 +13,20 @@ function vipActiveServices(): array
     return $services;
 }
 
+function vipPrependPlaceholder(string $options, string $placeholder): string
+{
+    $trimmed = ltrim($options);
+    if ($trimmed === '') {
+        return ' | ' . $placeholder;
+    }
+    $firstLine = strtok($trimmed, "\r\n");
+    $parts = explode('|', (string) $firstLine, 2);
+    if (count($parts) === 2 && trim($parts[0]) === '') {
+        return $trimmed;
+    }
+    return ' | ' . $placeholder . "\n" . $trimmed;
+}
+
 function vipEnquiryOptions(string $type, array $copy): array
 {
     $result = ['selects' => ['country_code' => siteSetting('phone_options') ?: "+91 | India | in\n+1 | USA | us\n+44 | UK | gb\n+971 | UAE | ae\n+1-CA | Canada | ca\n+61 | Australia | au\n+65 | Singapore | sg\n+49 | Germany | de"]];
@@ -31,7 +45,7 @@ function vipEnquiryOptions(string $type, array $copy): array
         }
     }
     if ($type === 'project') {
-        $result['selects']['industry'] = $copy['options_industry'] ?? implode("\n", [
+        $industry = $copy['options_industry'] ?? implode("\n", [
             'Real Estate | Real Estate',
             'Healthcare | Healthcare',
             'E-commerce & Retail | E-commerce & Retail',
@@ -40,7 +54,9 @@ function vipEnquiryOptions(string $type, array $copy): array
             'Startups & B2B | Startups & B2B',
             'Manufacturing / Local Business | Manufacturing / Local Business',
         ]);
-        $result['selects']['target_country'] = $copy['options_target_country'] ?? implode("\n", [
+        $result['selects']['industry'] = vipPrependPlaceholder($industry, 'Select Business Industry');
+
+        $targetCountry = $copy['options_target_country'] ?? implode("\n", [
             'India | India',
             'United States (USA) | United States (USA)',
             'United Kingdom (UK) | United Kingdom (UK)',
@@ -49,19 +65,29 @@ function vipEnquiryOptions(string $type, array $copy): array
             'Australia | Australia',
             'Global / Multiple Markets | Global / Multiple Markets',
         ]);
-        $result['selects']['target_country'] = preg_replace('/(\|\s*)"(?: selected)?>/',
-            '$1', $result['selects']['target_country']);
+        $targetCountry = preg_replace('/(\|\s*)"(?: selected)?>/', '$1', $targetCountry);
+        $result['selects']['target_country'] = vipPrependPlaceholder($targetCountry, 'Select Target Country');
+
         $result['selects']['currency'] = $copy['options_currency'] ?? implode("\n", [
             'INR | INR (₹)',
             'USD | USD ($)',
             'GBP | GBP (£)',
             'AED | AED (د.إ)',
         ]);
+        $inrDefault = implode("\n", [
+            '₹1,000 – ₹5,000 | ₹1,000 – ₹5,000',
+            '₹5,000 – ₹10,000 | ₹5,000 – ₹10,000',
+            '₹10,000 – ₹25,000 | ₹10,000 – ₹25,000',
+            '₹25,000 – ₹50,000 | ₹25,000 – ₹50,000',
+            '₹50,000 – ₹1,00,000 | ₹50,000 – ₹1,00,000',
+            '₹1,00,000 – ₹2,50,000 | ₹1,00,000 – ₹2,50,000',
+            '₹2,50,000+ | ₹2,50,000+',
+        ]);
         $result['budgets'] = [
-            'INR' => $copy['options_budget_range'] ?? "₹25,000 – ₹50,000 | ₹25,000 – ₹50,000\n₹50,000 – ₹1,50,000 | ₹50,000 – ₹1,50,000\n₹1,50,000 – ₹5,00,000 | ₹1,50,000 – ₹5,00,000\n₹5,00,000+ | ₹5,00,000+",
-            'USD' => $copy['options_budget_usd'] ?? "\$500 – \$1,500 | \$500 – \$1,500\n\$1,500 – \$3,500 | \$1,500 – \$3,500\n\$3,500 – \$8,000 | \$3,500 – \$8,000\n\$8,000+ | \$8,000+",
-            'GBP' => $copy['options_budget_gbp'] ?? "£400 – £1,200 | £400 – £1,200\n£1,200 – £3,000 | £1,200 – £3,000\n£3,000 – £6,500 | £3,000 – £6,500\n£6,500+ | £6,500+",
-            'AED' => $copy['options_budget_aed'] ?? "AED 2,000 – 5,000 | AED 2,000 – 5,000\nAED 5,000 – 12,000 | AED 5,000 – 12,000\nAED 12,000 – 30,000 | AED 12,000 – 30,000\nAED 30,000+ | AED 30,000+",
+            'INR' => vipPrependPlaceholder($copy['options_budget_range'] ?? $inrDefault, 'Select Budget Range'),
+            'USD' => vipPrependPlaceholder($copy['options_budget_usd'] ?? "\$500 – \$1,500 | \$500 – \$1,500\n\$1,500 – \$3,500 | \$1,500 – \$3,500\n\$3,500 – \$8,000 | \$3,500 – \$8,000\n\$8,000+ | \$8,000+", 'Select Budget Range'),
+            'GBP' => vipPrependPlaceholder($copy['options_budget_gbp'] ?? "£400 – £1,200 | £400 – £1,200\n£1,200 – £3,000 | £1,200 – £3,000\n£3,000 – £6,500 | £3,000 – £6,500\n£6,500+ | £6,500+", 'Select Budget Range'),
+            'AED' => vipPrependPlaceholder($copy['options_budget_aed'] ?? "AED 2,000 – 5,000 | AED 2,000 – 5,000\nAED 5,000 – 12,000 | AED 5,000 – 12,000\nAED 12,000 – 30,000 | AED 12,000 – 30,000\nAED 30,000+ | AED 30,000+", 'Select Budget Range'),
         ];
         $result['services'] = vipActiveServices();
     }

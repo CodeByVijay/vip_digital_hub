@@ -30,6 +30,91 @@ $seoOgImage = vipSeoImageUrl($seoMeta['og_image'], $seoBase);
 $seoSocialImage = vipSeoImageUrl($seoMeta['social_image'], $seoBase);
 $seoTracking = $seoProduction ? vipTrackingSettings() : ['integrations' => [], 'events' => [], 'labels' => [], 'gtm_scope' => 'both'];
 
+if (!function_exists('vipNavNormalizePath')) {
+  function vipNavNormalizePath(string $url, string $installPath = '/', string $currentHost = ''): ?string {
+    $url = trim($url);
+    if ($url === '' || $url[0] === '#' || preg_match('~^(?:mailto:|tel:|javascript:)~i', $url)) {
+      return null;
+    }
+    if (preg_match('~^https?://~i', $url)) {
+      $parts = parse_url($url);
+      $host = strtolower($parts['host'] ?? '');
+      if ($host === '' || ($currentHost !== '' && $host !== $currentHost)) {
+        return null;
+      }
+      $path = $parts['path'] ?? '/';
+      $query = isset($parts['query']) ? '?' . $parts['query'] : '';
+      $url = $path . $query;
+    }
+    $installPrefix = '/' . trim($installPath, '/') . '/';
+    if ($installPrefix !== '//' && strpos($url, $installPrefix) === 0) {
+      $url = substr($url, strlen($installPrefix));
+    } elseif ($installPrefix !== '//' && rtrim($url, '/') === rtrim($installPrefix, '/')) {
+      $url = '';
+    }
+    $url = preg_replace('~^(?:\.\.?/)+~', '', $url);
+    $url = ltrim($url, '/');
+    $clean = siteCleanPath($url);
+    $clean = preg_replace('~[?#].*$~', '', $clean);
+    return trim($clean, '/');
+  }
+}
+
+if (!function_exists('vipNavCurrentPath')) {
+  function vipNavCurrentPath(array $seoRequest): string {
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
+    $path = parse_url($uri, PHP_URL_PATH);
+    $query = parse_url($uri, PHP_URL_QUERY);
+    if (is_string($path) && $path !== '') {
+      $installPrefix = '/' . trim((string) ($seoRequest['path'] ?? '/'), '/') . '/';
+      if ($installPrefix !== '//' && strpos($path, $installPrefix) === 0) {
+        $rel = substr($path, strlen($installPrefix));
+      } elseif ($installPrefix !== '//' && rtrim($path, '/') === rtrim($installPrefix, '/')) {
+        $rel = '';
+      } else {
+        $rel = ltrim($path, '/');
+      }
+      $combined = ltrim($rel, '/') . (is_string($query) && $query !== '' ? '?' . $query : '');
+      return vipNavNormalizePath($combined, $seoRequest['path'] ?? '/') ?? '';
+    }
+    return vipNavNormalizePath((string) ($seoRequest['route'] ?? ''), $seoRequest['path'] ?? '/') ?? '';
+  }
+}
+
+if (!function_exists('vipNavState')) {
+  function vipNavState(string $url, string $currentPath, string $installPath = '/', string $currentHost = '', array $children = []): array {
+    $linkPath = vipNavNormalizePath($url, $installPath, $currentHost);
+    $exact = $linkPath !== null && $linkPath === $currentPath;
+    $active = $exact;
+    if (!$active && $linkPath !== null && $linkPath !== '' && strpos($currentPath, $linkPath . '/') === 0) {
+      $active = true;
+    }
+    if (!$active && $children) {
+      foreach ($children as $child) {
+        $childPath = vipNavNormalizePath((string) ($child['url'] ?? ''), $installPath, $currentHost);
+        if ($childPath !== null && ($childPath === $currentPath || ($childPath !== '' && strpos($currentPath, $childPath . '/') === 0))) {
+          $active = true;
+          break;
+        }
+      }
+    }
+    return ['exact' => $exact, 'active' => $active];
+  }
+}
+
+if (!function_exists('vipNavFallbackAttrs')) {
+  function vipNavFallbackAttrs(string $url, string $currentPath, string $installPath, string $currentHost, string $baseClass, string $activeClass = 'text-brand-orange', string $inactiveClass = 'hover:text-brand-orange transition-colors', bool $exactOnly = false): string {
+    $state = vipNavState($url, $currentPath, $installPath, $currentHost);
+    $isHighlighted = $exactOnly ? $state['exact'] : $state['active'];
+    $class = trim($baseClass . ' ' . ($isHighlighted ? $activeClass : $inactiveClass));
+    return 'class="' . siteEscape($class) . '"' . ($state['exact'] ? ' aria-current="page"' : '');
+  }
+}
+
+$vipNavInstallPath = $seoRequest['path'] ?? '/';
+$vipNavHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
+$vipNavCurrent = vipNavCurrentPath($seoRequest);
+
 if (!function_exists('navClass')) {
   function navClass($key, $activeNav) {
     return $key === $activeNav ? 'text-brand-orange' : 'hover:text-brand-orange transition-colors';
@@ -111,12 +196,13 @@ if (!function_exists('assetUrl')) {
 
         <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
           <?php if (siteDb()): $mobileNav = false; include __DIR__ . '/header-links.php'; else: ?>
-          <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" class="text-sm font-medium <?php echo navClass('home', $activeNav); ?>">Home</a>
-          <a href="<?php echo $basePath; ?>about" class="text-sm font-medium <?php echo navClass('about', $activeNav); ?>">About Us</a>
+          <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" <?= vipNavFallbackAttrs('index.php', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'text-sm font-medium') ?>>Home</a>
+          <a href="<?php echo $basePath; ?>about" <?= vipNavFallbackAttrs('about', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'text-sm font-medium') ?>>About Us</a>
 
           <!-- Services Mega Menu -->
+          <?php $servicesNavState = vipNavState('services', $vipNavCurrent, $vipNavInstallPath, $vipNavHost); ?>
           <div class="relative mega-menu-trigger">
-            <button type="button" class="inline-flex items-center gap-1.5 text-sm font-medium <?php echo navClass('services', $activeNav); ?> py-2" aria-expanded="false" aria-controls="services-mega-menu">
+            <button type="button" class="inline-flex items-center gap-1.5 text-sm font-medium <?= $servicesNavState['active'] ? 'text-brand-orange' : 'hover:text-brand-orange transition-colors' ?> py-2" aria-expanded="false" aria-controls="services-mega-menu">
               <span>Services</span>
               <i data-lucide="chevron-down" class="w-4 h-4"></i>
             </button>
@@ -125,22 +211,22 @@ if (!function_exists('assetUrl')) {
                 <div>
                   <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">01 / Growth &amp; Ads</p>
                   <ul class="space-y-2 text-sm">
-                    <li><a href="<?php echo $basePath; ?>services/performance-marketing" class="block py-1 text-gray-300 hover:text-white">Performance Marketing</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/meta-ads" class="block py-1 text-gray-300 hover:text-white">Meta Ads (FB &amp; IG)</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/google-ads" class="block py-1 text-gray-300 hover:text-white">Google Ads</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/seo" class="block py-1 text-gray-300 hover:text-white">Search Engine Optimization</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/lead-generation" class="block py-1 text-gray-300 hover:text-white">Lead Generation</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/performance-marketing" <?= vipNavFallbackAttrs('services/performance-marketing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Performance Marketing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/meta-ads" <?= vipNavFallbackAttrs('services/meta-ads', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Meta Ads (FB &amp; IG)</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/google-ads" <?= vipNavFallbackAttrs('services/google-ads', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Google Ads</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/seo" <?= vipNavFallbackAttrs('services/seo', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Search Engine Optimization</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/lead-generation" <?= vipNavFallbackAttrs('services/lead-generation', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Lead Generation</a></li>
                   </ul>
                 </div>
                 <div>
                   <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">02 / Social &amp; Creative</p>
                   <ul class="space-y-2 text-sm">
-                    <li><a href="<?php echo $basePath; ?>services/social-media-marketing" class="block py-1 text-gray-300 hover:text-white">Social Media Marketing</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/branding" class="block py-1 text-gray-300 hover:text-white">Branding &amp; Identity</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/graphic-designing" class="block py-1 text-gray-300 hover:text-white">Graphic Designing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/social-media-marketing" <?= vipNavFallbackAttrs('services/social-media-marketing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Social Media Marketing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/branding" <?= vipNavFallbackAttrs('services/branding', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Branding &amp; Identity</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/graphic-designing" <?= vipNavFallbackAttrs('services/graphic-designing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Graphic Designing</a></li>
                   </ul>
                   <div class="mt-5 pt-4 border-t border-gray-800">
-                    <a href="<?php echo $basePath; ?>services" class="inline-flex items-center gap-2 text-xs font-display font-semibold text-brand-orange hover:underline">
+                    <a href="<?php echo $basePath; ?>services" <?= vipNavFallbackAttrs('services', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'inline-flex items-center gap-2 text-xs font-display font-semibold text-brand-orange hover:underline', '', '', true) ?>>
                       View All 13 Services <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                   </div>
@@ -148,21 +234,21 @@ if (!function_exists('assetUrl')) {
                 <div>
                   <p class="font-mono text-xs uppercase tracking-widest text-brand-orange mb-3">03 / Web &amp; App</p>
                   <ul class="space-y-2 text-sm">
-                    <li><a href="<?php echo $basePath; ?>services/website-designing" class="block py-1 text-gray-300 hover:text-white">Website Designing</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/web-development" class="block py-1 text-gray-300 hover:text-white">Web Development</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/ecommerce-development" class="block py-1 text-gray-300 hover:text-white">E-commerce Development</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/android-app-development" class="block py-1 text-gray-300 hover:text-white">Android App Development</a></li>
-                    <li><a href="<?php echo $basePath; ?>services/website-maintenance" class="block py-1 text-gray-300 hover:text-white">Website Maintenance</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/website-designing" <?= vipNavFallbackAttrs('services/website-designing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Website Designing</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/web-development" <?= vipNavFallbackAttrs('services/web-development', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Web Development</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/ecommerce-development" <?= vipNavFallbackAttrs('services/ecommerce-development', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>E-commerce Development</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/android-app-development" <?= vipNavFallbackAttrs('services/android-app-development', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Android App Development</a></li>
+                    <li><a href="<?php echo $basePath; ?>services/website-maintenance" <?= vipNavFallbackAttrs('services/website-maintenance', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', 'text-gray-300 hover:text-white', true) ?>>Website Maintenance</a></li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
 
-          <a href="<?php echo $basePath; ?>industries" class="text-sm font-medium <?php echo navClass('industries', $activeNav); ?>">Industries</a>
-          <a href="<?php echo $basePath; ?>portfolio" class="text-sm font-medium <?php echo navClass('portfolio', $activeNav); ?>">Our Work</a>
-          <a href="<?php echo $basePath; ?>blog" class="text-sm font-medium <?php echo navClass('blog', $activeNav); ?>">Insights</a>
-          <a href="<?php echo $basePath; ?>contact" class="text-sm font-medium <?php echo navClass('contact', $activeNav); ?>">Contact Us</a>
+          <a href="<?php echo $basePath; ?>industries" <?= vipNavFallbackAttrs('industries', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'text-sm font-medium') ?>>Industries</a>
+          <a href="<?php echo $basePath; ?>portfolio" <?= vipNavFallbackAttrs('portfolio', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'text-sm font-medium') ?>>Our Work</a>
+          <a href="<?php echo $basePath; ?>blog" <?= vipNavFallbackAttrs('blog', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'text-sm font-medium') ?>>Insights</a>
+          <a href="<?php echo $basePath; ?>contact" <?= vipNavFallbackAttrs('contact', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'text-sm font-medium') ?>>Contact Us</a>
                   <?php endif; ?>
         </nav>
 
@@ -190,35 +276,35 @@ if (!function_exists('assetUrl')) {
 
     <nav class="flex-1 min-h-0 overflow-y-auto my-8 space-y-4" aria-label="Mobile Navigation">
           <?php if (siteDb()): $mobileNav = true; include __DIR__ . '/header-links.php'; else: ?>
-      <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" class="block font-display text-2xl font-semibold hover:text-brand-orange">Home</a>
-      <a href="<?php echo $basePath; ?>about" class="block font-display text-2xl font-semibold hover:text-brand-orange">About Us</a>
+      <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" <?= vipNavFallbackAttrs('index.php', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block font-display text-2xl font-semibold', 'text-brand-orange', 'hover:text-brand-orange') ?>>Home</a>
+      <a href="<?php echo $basePath; ?>about" <?= vipNavFallbackAttrs('about', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block font-display text-2xl font-semibold', 'text-brand-orange', 'hover:text-brand-orange') ?>>About Us</a>
       <div>
-        <button id="mobile-services-toggle" type="button" class="w-full flex items-center justify-between font-display text-2xl font-semibold hover:text-brand-orange" aria-expanded="false">
+        <button id="mobile-services-toggle" type="button" class="w-full flex items-center justify-between font-display text-2xl font-semibold <?= $servicesNavState['active'] ? 'text-brand-orange' : 'hover:text-brand-orange' ?>" aria-expanded="false">
           <span>Services</span>
           <i data-lucide="chevron-down" class="w-5 h-5"></i>
         </button>
         <div id="mobile-services-list" class="hidden mt-3 pl-4 border-l border-gray-800 space-y-2 text-sm text-gray-300">
-          <a href="<?php echo $basePath; ?>services" class="block py-1 text-brand-orange font-semibold">All Services Overview</a>
-          <a href="<?php echo $basePath; ?>services/performance-marketing" class="block py-1">Performance Marketing</a>
-          <a href="<?php echo $basePath; ?>services/meta-ads" class="block py-1">Meta Ads</a>
-          <a href="<?php echo $basePath; ?>services/google-ads" class="block py-1">Google Ads</a>
-          <a href="<?php echo $basePath; ?>services/seo" class="block py-1">SEO</a>
-          <a href="<?php echo $basePath; ?>services/social-media-marketing" class="block py-1">Social Media Marketing</a>
-          <a href="<?php echo $basePath; ?>services/lead-generation" class="block py-1">Lead Generation</a>
-          <a href="<?php echo $basePath; ?>services/website-designing" class="block py-1">Website Designing</a>
-          <a href="<?php echo $basePath; ?>services/web-development" class="block py-1">Web Development</a>
-          <a href="<?php echo $basePath; ?>services/ecommerce-development" class="block py-1">E-commerce Development</a>
-          <a href="<?php echo $basePath; ?>services/android-app-development" class="block py-1">Android App Development</a>
-          <a href="<?php echo $basePath; ?>services/graphic-designing" class="block py-1">Graphic Designing</a>
-          <a href="<?php echo $basePath; ?>services/branding" class="block py-1">Branding &amp; Identity</a>
-          <a href="<?php echo $basePath; ?>services/website-maintenance" class="block py-1">Website Maintenance</a>
+          <a href="<?php echo $basePath; ?>services" <?= vipNavFallbackAttrs('services', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1 text-brand-orange font-semibold', '', '', true) ?>>All Services Overview</a>
+          <a href="<?php echo $basePath; ?>services/performance-marketing" <?= vipNavFallbackAttrs('services/performance-marketing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Performance Marketing</a>
+          <a href="<?php echo $basePath; ?>services/meta-ads" <?= vipNavFallbackAttrs('services/meta-ads', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Meta Ads</a>
+          <a href="<?php echo $basePath; ?>services/google-ads" <?= vipNavFallbackAttrs('services/google-ads', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Google Ads</a>
+          <a href="<?php echo $basePath; ?>services/seo" <?= vipNavFallbackAttrs('services/seo', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>SEO</a>
+          <a href="<?php echo $basePath; ?>services/social-media-marketing" <?= vipNavFallbackAttrs('services/social-media-marketing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Social Media Marketing</a>
+          <a href="<?php echo $basePath; ?>services/lead-generation" <?= vipNavFallbackAttrs('services/lead-generation', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Lead Generation</a>
+          <a href="<?php echo $basePath; ?>services/website-designing" <?= vipNavFallbackAttrs('services/website-designing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Website Designing</a>
+          <a href="<?php echo $basePath; ?>services/web-development" <?= vipNavFallbackAttrs('services/web-development', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Web Development</a>
+          <a href="<?php echo $basePath; ?>services/ecommerce-development" <?= vipNavFallbackAttrs('services/ecommerce-development', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>E-commerce Development</a>
+          <a href="<?php echo $basePath; ?>services/android-app-development" <?= vipNavFallbackAttrs('services/android-app-development', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Android App Development</a>
+          <a href="<?php echo $basePath; ?>services/graphic-designing" <?= vipNavFallbackAttrs('services/graphic-designing', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Graphic Designing</a>
+          <a href="<?php echo $basePath; ?>services/branding" <?= vipNavFallbackAttrs('services/branding', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Branding &amp; Identity</a>
+          <a href="<?php echo $basePath; ?>services/website-maintenance" <?= vipNavFallbackAttrs('services/website-maintenance', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block py-1', 'text-brand-orange font-semibold', '', true) ?>>Website Maintenance</a>
         </div>
       </div>
-      <a href="<?php echo $basePath; ?>industries" class="block font-display text-2xl font-semibold hover:text-brand-orange">Industries</a>
-      <a href="<?php echo $basePath; ?>portfolio" class="block font-display text-2xl font-semibold hover:text-brand-orange">Our Work</a>
-      <a href="<?php echo $basePath; ?>case-studies" class="block font-display text-2xl font-semibold hover:text-brand-orange">Case Studies</a>
-      <a href="<?php echo $basePath; ?>blog" class="block font-display text-2xl font-semibold hover:text-brand-orange">Insights</a>
-      <a href="<?php echo $basePath; ?>contact" class="block font-display text-2xl font-semibold hover:text-brand-orange">Contact Us</a>
+      <a href="<?php echo $basePath; ?>industries" <?= vipNavFallbackAttrs('industries', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block font-display text-2xl font-semibold', 'text-brand-orange', 'hover:text-brand-orange') ?>>Industries</a>
+      <a href="<?php echo $basePath; ?>portfolio" <?= vipNavFallbackAttrs('portfolio', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block font-display text-2xl font-semibold', 'text-brand-orange', 'hover:text-brand-orange') ?>>Our Work</a>
+      <a href="<?php echo $basePath; ?>case-studies" <?= vipNavFallbackAttrs('case-studies', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block font-display text-2xl font-semibold', 'text-brand-orange', 'hover:text-brand-orange') ?>>Case Studies</a>
+      <a href="<?php echo $basePath; ?>blog" <?= vipNavFallbackAttrs('blog', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block font-display text-2xl font-semibold', 'text-brand-orange', 'hover:text-brand-orange') ?>>Insights</a>
+      <a href="<?php echo $basePath; ?>contact" <?= vipNavFallbackAttrs('contact', $vipNavCurrent, $vipNavInstallPath, $vipNavHost, 'block font-display text-2xl font-semibold', 'text-brand-orange', 'hover:text-brand-orange') ?>>Contact Us</a>
               <?php endif; ?>
         </nav>
 

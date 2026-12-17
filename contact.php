@@ -20,7 +20,7 @@ include __DIR__ . '/includes/header.php';
         <p class="text-base sm:text-lg text-gray-300 max-w-2xl mt-5 leading-relaxed"><?= siteCopy($copy, 'copy_2', 'Reach our Bhopal studio by phone, WhatsApp, email, or the enquiry form below. We work with businesses across India and globally.') ?></p>
       </div>
     </section>
-    <section class="py-20 bg-brand-offwhite">
+    <section class="py-12 pb-24 sm:py-16 lg:py-20 bg-brand-offwhite">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div class="lg:col-span-5 space-y-6">
           <div class="p-7 rounded-3xl bg-brand-black text-white space-y-5">
@@ -39,13 +39,17 @@ include __DIR__ . '/includes/header.php';
                 }
             }
             if ($hasWaContact || $activeContactSocials): ?>
-            <div class="pt-3 flex flex-wrap items-center gap-3">
+            <div class="pt-3 flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-3">
               <?php if ($hasWaContact): ?>
-              <a href="<?= siteEscape($waContact) ?>" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs py-2.5 px-5 inline-flex items-center gap-2"><?= siteSocialIcon('whatsapp', 'w-4 h-4') ?><span><?= siteCopy($copy, 'button_2', 'Chat on WhatsApp') ?></span></a>
+              <a href="<?= siteEscape($waContact) ?>" target="_blank" rel="noopener noreferrer" class="btn-primary w-full sm:w-auto justify-center text-xs py-2.5 px-5 inline-flex items-center gap-2"><?= siteSocialIcon('whatsapp', 'w-4 h-4') ?><span><?= siteCopy($copy, 'button_2', 'Chat on WhatsApp') ?></span></a>
               <?php endif; ?>
-              <?php foreach ($activeContactSocials as $net => [$lbl, $sUrl]): ?>
-                <a href="<?= siteEscape($sUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= siteEscape($lbl) ?>" class="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-brand-orange transition-colors"><?= siteSocialIcon($net, 'w-4 h-4', true) ?></a>
-              <?php endforeach; ?>
+              <?php if ($activeContactSocials): ?>
+              <div class="flex flex-wrap items-center gap-3">
+                <?php foreach ($activeContactSocials as $net => [$lbl, $sUrl]): ?>
+                  <a href="<?= siteEscape($sUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= siteEscape($lbl) ?>" class="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center shrink-0 hover:border-brand-orange transition-colors"><?= siteSocialIcon($net, 'w-4 h-4', true) ?></a>
+                <?php endforeach; ?>
+              </div>
+              <?php endif; ?>
             </div>
             <?php endif; ?>
           </div>

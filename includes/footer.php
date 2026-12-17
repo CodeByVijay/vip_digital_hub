@@ -4,9 +4,9 @@ $basePath = isset($basePath) ? $basePath : '';
   </main>
 
   <!-- Premium Footer -->
-  <footer class="bg-brand-black text-white pt-16 lg:pt-20 pb-24 lg:pb-10 border-t border-gray-800">
+  <footer class="bg-brand-black text-white pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-10 border-t border-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-gray-800">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 sm:gap-12 sm:pb-16 border-b border-gray-800">
         <div class="lg:col-span-4 space-y-5">
           <a href="<?= siteEscape(siteUrl('index.php', $basePath)) ?>" class="inline-flex items-center gap-3">
             <img src="<?php echo siteEscape(siteImage(siteSetting('logo','assets/images/logos/company-logo.jpg'), $basePath)); ?>" alt="VIP Digital Hub" width="44" height="44" class="w-11 h-11 rounded-full object-contain p-0.5 bg-white border-2 border-brand-orange">
@@ -31,9 +31,9 @@ $basePath = isset($basePath) ? $basePath : '';
               }
           }
           if ($activeFooterSocials): ?>
-          <div class="flex items-center gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3 pt-1">
             <?php foreach ($activeFooterSocials as $network => [$label, $url]): ?>
-            <a href="<?= siteEscape($url) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= siteEscape($label) ?>" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:border-brand-orange transition-colors">
+            <a href="<?= siteEscape($url) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= siteEscape($label) ?>" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center shrink-0 hover:border-brand-orange transition-colors">
               <?= siteSocialIcon($network, 'w-4 h-4', true) ?>
             </a>
             <?php endforeach; ?>
@@ -88,9 +88,9 @@ $basePath = isset($basePath) ? $basePath : '';
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-        <p>&copy; <span id="current-year"><?php echo date('Y'); ?></span> <?= siteEscape(siteSetting('footer_copyright','VIP Digital Hub. All rights reserved.')) ?></p>
-        <div class="flex flex-wrap items-center gap-6">
+      <div class="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-gray-500">
+        <p class="text-center sm:text-left">&copy; <span id="current-year"><?php echo date('Y'); ?></span> <?= siteEscape(siteSetting('footer_copyright','VIP Digital Hub. All rights reserved.')) ?></p>
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2 sm:gap-6">
           <?php if (siteDb()): foreach(siteLinks('footer-legal') as $link): ?><a <?= siteLinkAttributes($link,$basePath) ?> class="hover:text-white"><?= siteEscape($link['label']) ?></a><?php endforeach; else: ?>
           <a href="<?php echo $basePath; ?>privacy-policy" class="hover:text-white">Privacy Policy</a>
           <a href="<?php echo $basePath; ?>terms-and-conditions" class="hover:text-white">Terms &amp; Conditions</a>

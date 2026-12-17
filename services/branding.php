@@ -27,11 +27,11 @@ include __DIR__ . '/../includes/header.php';
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div class="rounded-3xl bg-brand-black text-white p-6 sm:p-8 border border-gray-800 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-6 space-y-2"><span class="font-mono text-xs uppercase text-brand-orange">Identity System</span><h2 class="font-display text-2xl font-bold">Cohesive Color, Type &amp; Voice</h2><p class="text-sm text-gray-300">Memorable visual systems that unify your website, social feeds, packaging, and paid campaigns.</p></div>
-          <div class="md:col-span-6 grid grid-cols-4 gap-3 text-center text-xs font-mono">
-            <div class="p-4 rounded-2xl bg-brand-orange text-white font-bold">#F9760C</div>
-            <div class="p-4 rounded-2xl bg-brand-red text-white font-bold">#E4110C</div>
-            <div class="p-4 rounded-2xl bg-brand-charcoal border border-gray-700 text-white font-bold">#080808</div>
-            <div class="p-4 rounded-2xl bg-white text-brand-black font-bold">#FFFFFF</div>
+          <div class="md:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs font-mono">
+            <div class="p-3 sm:p-4 rounded-2xl bg-brand-orange text-white font-bold break-all">#F9760C</div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-brand-red text-white font-bold break-all">#E4110C</div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-brand-charcoal border border-gray-700 text-white font-bold break-all">#080808</div>
+            <div class="p-3 sm:p-4 rounded-2xl bg-white text-brand-black font-bold break-all">#FFFFFF</div>
           </div>
         </div>
       </div>

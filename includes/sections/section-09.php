@@ -15,9 +15,9 @@
               <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span><span><?= siteCopy($copy, 'text_2', 'Custom web applications & CMS-ready architecture') ?></span></li>
               <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span><span><?= siteCopy($copy, 'text_3', 'Android app development & ongoing maintenance') ?></span></li>
             </ul>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <a href="<?= siteEscape(siteUrl($copy['link_1'] ?? 'services/web-development.php', $basePath)) ?>" class="btn-primary">Web Development</a>
-              <a href="<?= siteEscape(siteUrl($copy['link_2'] ?? 'services/android-app-development.php', $basePath)) ?>" class="btn-outline-dark">Android Apps</a>
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+              <a href="<?= siteEscape(siteUrl($copy['link_1'] ?? 'services/web-development.php', $basePath)) ?>" class="btn-primary w-full sm:w-auto">Web Development</a>
+              <a href="<?= siteEscape(siteUrl($copy['link_2'] ?? 'services/android-app-development.php', $basePath)) ?>" class="btn-outline-dark w-full sm:w-auto">Android Apps</a>
             </div>
           </div>
 

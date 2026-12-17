@@ -689,11 +689,61 @@
     $panel.stop(true, true).slideDown(280);
   });
 
+  function validateField($field, $form) {
+    var field = $field[0];
+    var value = ($field.val() || '').trim();
+    var type = field.type;
+    var error = '';
+    if (field.required && !value) {
+      error = 'This field is required.';
+    } else if (field.maxLength > 0 && Array.from(value).length > field.maxLength) {
+      error = 'Use up to ' + field.maxLength + ' characters.';
+    } else if (value && type === 'email' && (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
+      error = 'Enter a valid email address.';
+    } else if (value && type === 'url' && (field.validity.typeMismatch || !/^https?:\/\//i.test(value))) {
+      error = 'Enter a valid website URL starting with https:// or http://.';
+    } else if (value && type === 'tel') {
+      var digits = value.replace(/\D/g, '');
+      var dial = ($form.find('[name="country_code"]').val() || '').split('-')[0].replace(/\D/g, '');
+      if (dial === '91' && value[0] !== '+' && /^0[0-9]{10}$/.test(digits)) digits = digits.slice(1);
+      var complete = value[0] === '+' ? digits : dial + digits;
+      var countryLengthInvalid = (complete.indexOf('91') === 0 && complete.length !== 12)
+        || (complete[0] === '1' && complete.length !== 11);
+      if (!/^\+?[0-9(). -]+$/.test(value) || digits.length < 7 || countryLengthInvalid || !/^[1-9][0-9]{6,14}$/.test(complete)) {
+        error = 'Enter a valid phone number for your country, or enter the full number starting with +.';
+      }
+    }
+    var $trigger = $field.siblings('.vip-select').find('.vip-select-trigger');
+    $field.add($trigger).toggleClass('border-red-500', Boolean(error)).attr('aria-invalid', String(Boolean(error)));
+    $form.find('[data-error-for="' + field.name + '"]').text(error).toggleClass('hidden', !error);
+    if (!error) return null;
+    return $trigger.length ? $trigger : $field;
+  }
+
+  function validateContainer($container, $form) {
+    var firstInvalid = null;
+    $container.find('[data-error-for]').addClass('hidden').text('');
+
+    var $services = $container.find('input[name="services[]"]');
+    if ($services.length && $services.filter(':checked').length === 0) {
+      $form.find('[data-error-for="services"]').text('Please select at least one service.').removeClass('hidden');
+      firstInvalid = $services.first();
+    }
+
+    $container.find('input:not([type="hidden"]):not([type="checkbox"]), textarea, select').each(function () {
+      var invalidTarget = validateField($(this), $form);
+      if (invalidTarget && !firstInvalid) firstInvalid = invalidTarget;
+    });
+
+    return firstInvalid;
+  }
+
   // 12. Multi-Step Project Wizard
   var $wizard = $('#project-wizard');
   if ($wizard.length) {
     var currentStep = 1;
     var totalSteps = 4;
+    var $wizardForm = $wizard.find('form');
 
     function showStep(step) {
       currentStep = step;
@@ -716,11 +766,23 @@
     if ($invalidStep.length) showStep(Number($invalidStep.attr('data-wizard-step')));
 
     $wizard.find('[data-wizard-next]').on('click', function () {
+      var $stepEl = $wizard.find('[data-wizard-step="' + currentStep + '"]');
+      var firstInvalid = validateContainer($stepEl, $wizardForm);
+      if (firstInvalid) {
+        firstInvalid.trigger('focus');
+        return;
+      }
       if (currentStep < totalSteps) showStep(currentStep + 1);
     });
 
     $wizard.find('[data-wizard-prev]').on('click', function () {
       if (currentStep > 1) showStep(currentStep - 1);
+    });
+
+    $wizard.on('change', 'input[name="services[]"]', function () {
+      if ($wizard.find('input[name="services[]"]:checked').length > 0) {
+        $wizardForm.find('[data-error-for="services"]').addClass('hidden').text('');
+      }
     });
 
     var initialBudget = $('#wizard-budget').attr('data-initial-budget');
@@ -993,6 +1055,23 @@
       .attr('aria-describedby', this.id).attr('aria-invalid', String(!$error.hasClass('hidden')));
   });
 
+  $('form[data-validate-form]').on('input change', 'input:not([type="hidden"]):not([type="checkbox"]), textarea, select', function () {
+    var $form = $(this).closest('form');
+    var $error = $form.find('[data-error-for="' + this.name + '"]');
+    if (!$error.hasClass('hidden')) validateField($(this), $form);
+  });
+
+  $('form[data-validate-form]').on('focusin', 'input, textarea, select, .vip-select-trigger', function () {
+    document.body.classList.add('vip-input-focused');
+  }).on('focusout', 'input, textarea, select, .vip-select-trigger', function () {
+    setTimeout(function () {
+      var active = document.activeElement;
+      if (!active || !active.closest('form[data-validate-form]')) {
+        document.body.classList.remove('vip-input-focused');
+      }
+    }, 120);
+  });
+
   $('form[data-validate-form]').on('submit', function (event) {
     var $form = $(this);
     var $button = $form.find('button[type="submit"]');
@@ -1001,39 +1080,7 @@
       return;
     }
 
-    var firstInvalid = null;
-    $form.find('[data-error-for]').addClass('hidden').text('');
-    $form.find('input:not([type="hidden"]):not([type="checkbox"]), textarea, select').each(function () {
-      var $field = $(this);
-      var value = ($field.val() || '').trim();
-      var type = this.type;
-      var error = '';
-      if (this.required && !value) {
-        error = 'This field is required.';
-      } else if (this.maxLength > 0 && Array.from(value).length > this.maxLength) {
-        error = 'Use up to ' + this.maxLength + ' characters.';
-      } else if (value && type === 'email' && (this.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
-        error = 'Enter a valid email address.';
-      } else if (value && type === 'url' && (this.validity.typeMismatch || !/^https?:\/\//i.test(value))) {
-        error = 'Enter a valid website URL starting with https:// or http://.';
-      } else if (value && type === 'tel') {
-        var digits = value.replace(/\D/g, '');
-        var dial = ($form.find('[name="country_code"]').val() || '').split('-')[0].replace(/\D/g, '');
-        if (dial === '91' && value[0] !== '+' && /^0[0-9]{10}$/.test(digits)) digits = digits.slice(1);
-        var complete = value[0] === '+' ? digits : dial + digits;
-        var countryLengthInvalid = (complete.indexOf('91') === 0 && complete.length !== 12)
-          || (complete[0] === '1' && complete.length !== 11);
-        if (!/^\+?[0-9(). -]+$/.test(value) || digits.length < 7 || countryLengthInvalid || !/^[1-9][0-9]{6,14}$/.test(complete)) {
-          error = 'Enter a valid phone number for your country, or enter the full number starting with +.';
-        }
-      }
-      var $trigger = $field.siblings('.vip-select').find('.vip-select-trigger');
-      $field.add($trigger).toggleClass('border-red-500', Boolean(error)).attr('aria-invalid', String(Boolean(error)));
-      if (error) {
-        $form.find('[data-error-for="' + this.name + '"]').text(error).removeClass('hidden');
-        if (!firstInvalid) firstInvalid = $trigger.length ? $trigger : $field;
-      }
-    });
+    var firstInvalid = validateContainer($form, $form);
 
     if (firstInvalid) {
       event.preventDefault();

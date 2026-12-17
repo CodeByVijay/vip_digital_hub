@@ -107,6 +107,7 @@ function vipEnquiryForm(string $source, array $copy): array
         $required = array_merge($required, ['business_name', 'service']);
         $lengths += ['business_name' => 160, 'website_url' => 500, 'service' => 255, 'requirements' => 5000];
     } else {
+        $required = array_merge($required, ['industry', 'target_country', 'currency', 'budget_range']);
         $lengths += ['industry' => 255, 'target_country' => 255, 'currency' => 60, 'budget_range' => 255, 'requirements' => 5000];
     }
 
@@ -152,6 +153,8 @@ function vipEnquiryForm(string $source, array $copy): array
         $selected = is_array($services) ? array_values(array_intersect($allowedServices, array_filter($services, 'is_string'))) : [];
         if (!is_array($services) || count($services) !== count($selected)) {
             $errors['services'] = 'Select services from the available options.';
+        } elseif ($options['services'] && count($selected) === 0) {
+            $errors['services'] = 'Please select at least one service.';
         }
         $values['services'] = $selected;
     }
